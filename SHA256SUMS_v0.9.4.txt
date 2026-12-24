@@ -1,0 +1,3 @@
+e0ed9759e2d5245c0cbd9176f3bf471651ccb2d7a7589454a438e5a4b797afd5  CEOCompany_Windows_v0.9.4.zip
+cc1b6e1d5be8f6eb9f05f9beb7f4eb28d9750f4bd444521cce0aca5119e61514  CEOCompany.exe
+32d2283fbc787c465a65ebdcb915d65c7f2c4023cd99a850c0cab2616a4ff7d8  CEOCompany.pck
