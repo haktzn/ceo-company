@@ -1,6 +1,6 @@
 # CEO Company — Online Kurulum Kılavuzu (Supabase)
 
-> **DURUM (v0.9.5) — HER ŞEY KURULU VE ÇALIŞIYOR:**
+> **DURUM (v0.9.6) — HER ŞEY KURULU VE ÇALIŞIYOR:**
 > - **Supabase:** `https://mijkpyqczhnfwcmzyyhq.supabase.co` (publishable key oyunun içinde gömülü).
 >   `leaderboard`, `players`, `events`, `feedback` tabloları + RLS kuruldu. E-posta + şifre girişi açık (e-posta onayı kapalı).
 > - **Google ile giriş:** Google Cloud projesi `ceo-company`, OAuth client `CEO Company Web`
@@ -31,12 +31,32 @@ create table if not exists public.leaderboard (
   provider text default '', daily_change numeric not null default 0,
   updated_at timestamptz not null default now()
 );
--- v0.9.5: günlük kâr/zarar sütunu (eski kurulumlarda tek satır yeterli)
+-- v0.9.6: günlük kâr/zarar sütunu (eski kurulumlarda tek satır yeterli)
 alter table public.leaderboard add column if not exists daily_change numeric not null default 0;
 alter table public.leaderboard enable row level security;
 create policy "leaderboard_read_all" on public.leaderboard for select using (true);
 create policy "leaderboard_insert_all" on public.leaderboard for insert with check (true);
 create policy "leaderboard_update_all" on public.leaderboard for update using (true) with check (true);
+
+-- Klanlar (v0.9.6: oyuncuların kurduğu klanlar; herkes okur, herkes kendi klanını yazar)
+create table if not exists public.clans (
+  id text primary key,
+  name text not null,
+  tag text not null,
+  owner_id text not null default '',
+  owner_name text not null default '',
+  description text not null default '',
+  color text not null default '#3b82f6',
+  level integer not null default 1,
+  xp numeric not null default 0,
+  treasury numeric not null default 0,
+  member_count integer not null default 1,
+  updated_at timestamptz not null default now()
+);
+alter table public.clans enable row level security;
+create policy "clans_read_all" on public.clans for select using (true);
+create policy "clans_insert_all" on public.clans for insert with check (true);
+create policy "clans_update_all" on public.clans for update using (true) with check (true);
 
 -- Oyuncular (telemetri; yalnızca yönetici e-postası okuyabilir)
 create table if not exists public.players (

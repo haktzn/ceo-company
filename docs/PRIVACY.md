@@ -42,6 +42,7 @@ Supabase (AB'de barındırılan yönetilen veritabanı) yalnızca **giriş yapt�
 | Geri bildirim | "Geri Bildirim Gönder"e bastığında | Konu, mesaj metni, istediğin iletişim bilgisi (isteğe bağlı) |
 | Güvenlik olayı | Giriş/çıkış, hile denemesi, kayıt kurcalama | Olay türü, kısa açıklama, görünen ad, cihaz kimliği, zaman |
 | Yönetici oyuncu özeti | Giriş sırasında | Görünen ad, sağlayıcı, son görülme, şüphe puanı, gün, şirket değeri |
+| Klan bilgisi | Bir klana katıldığında / klanını güncellediğinde | Klan adı, etiketi, açıklaması, renk, seviye, kasa, üye sayısı, klan sahibinin görünen adı (herkese açık klan listesinde görünür) |
 
 Gönderilmeyenler: kayıt dosyanın tamamı, kayıt dosyalarındaki ayrıntılar, Steam/Google/Discord şifreleri (OAuth ile yalnızca kimlik doğrulama yapılır), rehber, konum, cihaz donanım bilgisi, reklam kimliği.
 
