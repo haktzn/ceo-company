@@ -1,6 +1,6 @@
 # CEO Company — Online Kurulum Kılavuzu (Supabase)
 
-> **DURUM (v0.9.4) — HER ŞEY KURULU VE ÇALIŞIYOR:**
+> **DURUM (v0.9.5) — HER ŞEY KURULU VE ÇALIŞIYOR:**
 > - **Supabase:** `https://mijkpyqczhnfwcmzyyhq.supabase.co` (publishable key oyunun içinde gömülü).
 >   `leaderboard`, `players`, `events`, `feedback` tabloları + RLS kuruldu. E-posta + şifre girişi açık (e-posta onayı kapalı).
 > - **Google ile giriş:** Google Cloud projesi `ceo-company`, OAuth client `CEO Company Web`
@@ -28,8 +28,11 @@ dünya çapında **Online Liderlik Tablosu**'nu açmak içindir. Hepsi **ücrets
 create table if not exists public.leaderboard (
   id text primary key, name text not null, company text not null,
   net_worth numeric not null default 0, day integer not null default 1,
-  provider text default '', updated_at timestamptz not null default now()
+  provider text default '', daily_change numeric not null default 0,
+  updated_at timestamptz not null default now()
 );
+-- v0.9.5: günlük kâr/zarar sütunu (eski kurulumlarda tek satır yeterli)
+alter table public.leaderboard add column if not exists daily_change numeric not null default 0;
 alter table public.leaderboard enable row level security;
 create policy "leaderboard_read_all" on public.leaderboard for select using (true);
 create policy "leaderboard_insert_all" on public.leaderboard for insert with check (true);

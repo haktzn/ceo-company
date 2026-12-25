@@ -5,21 +5,21 @@
 
 Godot **4.8** · Windows (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu / Açık / Yüksek Kontrast)
 
-[![İndir](https://img.shields.io/badge/İndir-v0.9.4-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir](https://img.shields.io/badge/İndir-v0.9.5-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
 [![Bağış](https://img.shields.io/badge/%E2%98%95_Bize_bir_kahve_%C4%B1smarla-fbbf24?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ceocompany)
 
 ![Ana ekran](docs/screens/01_start.png)
 
 ## İndir & Oyna
 
-1. [**Son sürümü indir**](https://github.com/haktzn/ceo-company/releases/latest) → `CEOCompany_Windows_v0.9.4.zip`
+1. [**Son sürümü indir**](https://github.com/haktzn/ceo-company/releases/latest) → `CEOCompany_Windows_v0.9.5.zip`
 2. Zip'i bir klasöre çıkar.
 3. `CEOCompany.exe` dosyasına çift tıkla. Kurulum gerekmez. (`CEOCompany.pck` dosyası exe ile aynı klasörde kalmalı.)
 
 > İlk açılışta Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir (exe henüz dijital imzalı değil): **More info → Run anyway**.
 
 - Oyun açılışta yeni sürüm olup olmadığını kendisi denetler; güncellemeler **kayıtlarına dokunmaz**.
-- İndirdiğin dosyanın değiştirilmediğinden emin olmak istersen: `SHA256SUMS_v0.9.4.txt` dosyasındaki özeti `Get-FileHash .\CEOCompany_Windows_v0.9.4.zip -Algorithm SHA256` çıktısıyla karşılaştır.
+- İndirdiğin dosyanın değiştirilmediğinden emin olmak istersen: `SHA256SUMS_v0.9.5.txt` dosyasındaki özeti `Get-FileHash .\CEOCompany_Windows_v0.9.5.zip -Algorithm SHA256` çıktısıyla karşılaştır.
 
 ### Kontroller
 
@@ -31,6 +31,12 @@ Godot **4.8** · Windows (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu
 
 ## Öne Çıkanlar
 
+- **Öğretici:** İlk açılışta 12 adımlık interaktif tur — her adım ilgili sekmeyi açar, atlanabilir, Ayarlar'dan istediğin an tekrar başlatılır.
+- **Günlük Görevler:** Panel'de her gün 3 yeni görev (işletme aç/yükselt, işe al/eğit, borsa, araştırma, sözleşme, banka…) → nakit ödül. Boş boş beklemek yok.
+- **Danışman Atlas:** Durumuna göre değişen, kendini yenileyen öneriler; "Başka Öneri" düğmesi ve ilgili sekmeye "Git" kısayolu.
+- **Online Liderlik:** Skor her oyun günü otomatik gönderilir; tabloda günlük kâr/zarar sütunu (▲/▼) ve kendini yenileme. Elle giriş yok.
+- **Tam ekran ve çözünürlük:** Pencere / Tam Ekran / Çerçevesiz + 1280×720 – 2560×1440; F11 ile hızlı geçiş.
+- **23 rastgele olay** (melek yatırımcı, siber saldırı, grev, magazin skandalı, halka arz söylentisi…) ve düzleştirilmiş şirket değeri.
 - **Şirketlerim:** Her şirket ayrı kaydedilir. Tek tıkla şirkete dön, yeni şirket kur (mevcutlar silinmez), silmek istersen iki adımlı onay. Oturum açık kaldığı sürece oyunu kapatıp açtığında en son oynadığın şirkete doğrudan devam edersin.
 - **İşletmeler & Alt Şirketler:** 7 işletme türü, 10 seviye; 1M $ değere ulaşınca en fazla 12 alt şirket kur, büyüt veya sat.
 - **Dünya haritası:** 6 bölge, 40+ ülke — her ülkenin vergisi, faizi, maliyeti ve geliri farklı.
@@ -48,10 +54,14 @@ Godot **4.8** · Windows (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu
 - **Tam Türkçe + English (US)** arayüz, Koyu / Açık / Yüksek Kontrast temalar, 10 şirket logosu, genel merkez seçimi.
 
 ![Panel](docs/screens/03_dashboard_active.png)
+![Öğretici](docs/screens/02b_tutorial.png)
+![Günlük Görevler ve Danışman](docs/screens/02_dashboard_fresh.png)
 ![Yönetim Kurulu](docs/screens/04_room_board.png)
 ![Borsa](docs/screens/04_stocks.png)
 ![Medya Merkezi](docs/screens/07_media_news.png)
 ![Şirketlerim](docs/screens/04_mycompanies.png)
+![Online Liderlik](docs/screens/04_online.png)
+![Ayarlar - Görüntü ve Ekran](docs/screens/04_settings_display.png)
 ![Geri Bildirim](docs/screens/04_feedback.png)
 ![Açık tema](docs/screens/09_dashboard_light.png)
 
@@ -61,7 +71,8 @@ Tüm sürümler ve ayrıntılı değişiklik notları: [**Releases**](https://gi
 
 | Sürüm | Özet |
 |---|---|
-| **v0.9.4** | Kaynak kodu özel depoya alındı; gizlilik/güvenlik/sürüm belgeleri herkese açık; SHA-256 özetleri; oyun içi lisans satırı |
+| **v0.9.5** | 12 adımlık öğretici (Ayarlar'dan tekrar), günlük 3 görev, duruma göre konuşan danışman, otomatik online liderlik + günlük kâr/zarar sütunu, 23 rastgele olay, düzleştirilmiş şirket değeri, tam ekran/çözünürlük, yönetici borsa müdahalesi |
+| v0.9.4 | Kaynak kodu özel depoya alındı; gizlilik/güvenlik/sürüm belgeleri herkese açık; SHA-256 özetleri; oyun içi lisans satırı |
 | v0.9.3 | Geri bildirim ekranı tamamen Türkçe; menü ikonları yazıyla tam hizalı; sol altta bağış kutusu |
 | v0.9.2 | **Şirketlerim**, çoklu şirket kaydı, oturum açıkken otomatik devam, her gün otomatik kayıt |
 | v0.9.1 | Yönetim kurulu üye işe alma ve görevden alma |
