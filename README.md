@@ -3,23 +3,43 @@
 **CEO Company**, gerçek hayattaki gibi bir iş imparatorluğu kurduğun, panel ağırlıklı, derin bir yönetim simülasyonudur.
 35.000 $ tohum sermayesiyle başla; şirketini büyüt, rakiplerle yarış ve dünyanın en zenginleri arasına adını yazdır.
 
-Godot **4.8** · Windows (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu / Açık / Yüksek Kontrast)
+Godot **4.8** · **Windows + Linux** (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu / Açık / Yüksek Kontrast)
 
-[![İndir](https://img.shields.io/badge/İndir-v0.9.7-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Windows](https://img.shields.io/badge/İndir-v0.9.7_Windows-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Linux](https://img.shields.io/badge/İndir-v0.9.7_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
 [![Bağış](https://img.shields.io/badge/%E2%98%95_Bize_bir_kahve_%C4%B1smarla-fbbf24?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ceocompany)
 
 ![Ana ekran](docs/screens/01_start.png)
 
 ## İndir & Oyna
 
-1. [**Son sürümü indir**](https://github.com/haktzn/ceo-company/releases/latest) → `CEOCompany_Windows_v0.9.7.zip`
-2. Zip'i bir klasöre çıkar.
-3. `CEOCompany.exe` dosyasına çift tıkla. Kurulum gerekmez. (`CEOCompany.pck` dosyası exe ile aynı klasörde kalmalı.)
+Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü indir**](https://github.com/haktzn/ceo-company/releases/latest)
 
-> İlk açılışta Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir (exe henüz dijital imzalı değil): **More info → Run anyway**.
+### 🪟 Windows 10/11 (64-bit)
 
-- Oyun açılışta yeni sürüm olup olmadığını kendisi denetler; güncellemeler **kayıtlarına dokunmaz**.
-- İndirdiğin dosyanın değiştirilmediğinden emin olmak istersen: `SHA256SUMS_v0.9.7.txt` dosyasındaki özeti `Get-FileHash .\CEOCompany_Windows_v0.9.7.zip -Algorithm SHA256` çıktısıyla karşılaştır.
+1. `CEOCompany_Windows_v0.9.7.zip` dosyasını indir ve bir klasöre çıkar.
+2. `CEOCompany.exe` dosyasına çift tıkla. Kurulum gerekmez. (`CEOCompany.pck` dosyası exe ile aynı klasörde kalmalı.)
+3. İlk açılışta Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir (exe henüz dijital imzalı değil): **More info → Run anyway**.
+
+- Oyun açılışta yeni sürüm olup olmadığını kendisi denetler ve güncellemeyi oyun içinden alır; güncellemeler **kayıtlarına dokunmaz**.
+
+### 🐧 Linux (x86_64)
+
+1. `CEOCompany_Linux_v0.9.7.zip` dosyasını indir ve bir klasöre çıkar.
+2. Terminalde o klasöre gir ve çalıştırma iznini ver:
+   ```bash
+   chmod +x CEOCompany.x86_64
+   ./CEOCompany.x86_64
+   ```
+   ya da kısayol: `sh run.sh`
+3. Gerekli: 64-bit Linux (glibc 2.31+; Ubuntu 20.04 / Debian 11 / Fedora 33 ve sonrası), OpenGL 3.3 uyumlu ekran kartı (veya Vulkan), ses için PulseAudio / PipeWire. X11 ve Wayland (XWayland üzerinden) çalışır.
+4. Kayıtlar: `~/.local/share/godot/app_userdata/CEO Company/` — Windows'taki kayıtlar cihaza bağlı olduğundan taşınmaz (güvenlik özelliği); giriş ve online özellikler aynen çalışır.
+5. Linux'ta oyun içi otomatik güncelleyici yoktur: yeni sürümde yeni Linux zip'ini indirip aynı klasöre çıkar; kayıtların korunur.
+
+### Dosya bütünlüğü
+
+- `SHA256SUMS_v0.9.7.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v0.9.7.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v0.9.7.zip`.
+- `CEOCompany.pck` Windows ve Linux paketlerinde birebir aynıdır (aynı derleme).
 
 ### Kontroller
 
@@ -79,7 +99,7 @@ Tüm sürümler ve ayrıntılı değişiklik notları: [**Releases**](https://gi
 
 | Sürüm | Özet |
 |---|---|
-| **v0.9.7** | **Kumarhane Pro**: 24 oyunluk eski salon kaldırıldı; animasyonlu Slot 777 (20 çizgi), gerçek Avrupa ruleti, Blackjack, Plinko, Şans Çarkı, Yazı Tura + ses efektleri; Yönetici oranları yeni salona göre |
+| **v0.9.7** | **Kumarhane Pro** (animasyonlu Slot 777 20 çizgi, gerçek Avrupa ruleti, Blackjack, Plinko, Şans Çarkı, Yazı Tura + ses) ve **Linux sürümü** (Windows + Linux birlikte) |
 | v0.9.6 | 24 oyunluk **Kumarhane** (yönetici oranları ayarlayabilir), **Klan** sistemi (destekleşme + gelir primi), **+100 rastgele olay** (122 toplam), 30 **Başarım**, günlük giriş ödülü, Sıcak Fırsatlar, Akıllı Otomasyon |
 | v0.9.5 | 12 adımlık öğretici (Ayarlar'dan tekrar), günlük 3 görev, duruma göre konuşan danışman, otomatik online liderlik + günlük kâr/zarar sütunu, 23 rastgele olay, düzleştirilmiş şirket değeri, tam ekran/çözünürlük, yönetici borsa müdahalesi |
 | v0.9.4 | Kaynak kodu özel depoya alındı; gizlilik/güvenlik/sürüm belgeleri herkese açık; SHA-256 özetleri; oyun içi lisans satırı |
@@ -105,13 +125,19 @@ Bu depo yalnızca **belgeler, sürüm notları, ekran görüntüleri ve indirme 
 
 ## Sistem Gereksinimleri
 
-- Windows 10 / 11 (64-bit)
-- Kurulum gerekmez, yönetici yetkisi gerekmez
-- İnternet isteğe bağlı: misafir olarak tamamen çevrimdışı oynanır; giriş, liderlik tablosu ve otomatik güncelleme için bağlantı gerekir
+- **Windows:** Windows 10 / 11 (64-bit) · Kurulum gerekmez, yönetici yetkisi gerekmez
+- **Linux:** 64-bit x86_64 dağıtım (glibc 2.31+; Ubuntu 20.04+, Debian 11+, Fedora 33+) · OpenGL 3.3 (veya Vulkan) · PulseAudio / PipeWire · X11 veya Wayland (XWayland)
+- İnternet isteğe bağlı: misafir olarak tamamen çevrimdışı oynanır; giriş, liderlik tablosu ve güncelleme için bağlantı gerekir (oyun içi otomatik güncelleyici şu an yalnızca Windows'ta)
 
 ## Sık Sorulanlar
 
-**Godot kurmam gerekiyor mu?** Hayır. Godot yalnızca geliştirme içindir; motor `CEOCompany.exe` dosyasının içine gömülüdür. Sadece zip'i çıkar ve exe'ye çift tıkla.
+**Godot kurmam gerekiyor mu?** Hayır. Godot yalnızca geliştirme içindir; motor Windows'ta `CEOCompany.exe`, Linux'ta `CEOCompany.x86_64` dosyasının içine gömülüdür. Sadece zip'i çıkar ve oyunu başlat.
+
+**Linux'ta nasıl çalıştırırım?** `CEOCompany_Linux_v0.9.7.zip` dosyasını çıkar, `chmod +x CEOCompany.x86_64` ile izin ver ve `./CEOCompany.x86_64` (ya da `sh run.sh`) komutunu çalıştır. `CEOCompany.pck` aynı klasörde kalmalı.
+
+**Linux'ta güncellemeler nasıl gelir?** Oyun içi otomatik güncelleyici şu an yalnızca Windows'ta etkindir. Linux'ta yeni sürüm bu sayfadaki yeni Linux zip'idir: indir, aynı klasöre çıkar, kayıtlar korunur. Her sürüm iki platform için birlikte yayımlanır.
+
+**Windows'taki kayıtlarım Linux'ta açılır mı?** Hayır. Kayıtlar cihaza ve hesaba bağlı imzalandığı için başka bilgisayara/işletim sistemine kopyalanamaz. Linux'ta yeni şirketle başlarsın; giriş, liderlik tablosu ve geri bildirim yine çalışır.
 
 **Antivirüs / SmartScreen uyarısı çıkıyor, güvenli mi?** Exe dijital imzalı olmadığı için Windows ilk açılışta uyarabilir. Dosyaların SHA-256 özetlerini yayımlıyoruz; ayrıca Supabase haricinde hiçbir sunucuya bağlanılmaz.
 

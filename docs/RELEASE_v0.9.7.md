@@ -1,8 +1,8 @@
-# CEO Company v0.9.7 — Windows (64-bit)
+# CEO Company v0.9.7 — Windows + Linux (64-bit)
 
-35.000 $ ile başla, dünyanın en zenginleri arasına adını yazdır. Kurulum gerekmez: zip'i çıkar, `CEOCompany.exe` dosyasına çift tıkla.
+35.000 $ ile başla, dünyanın en zenginleri arasına adını yazdır. Kurulum gerekmez: zip'i çıkar, oyunu başlat.
 
-> Bu sürüm **Kumarhane'yi baştan yeniler**: 24 oyunluk eski salon kaldırıldı; yerine animasyonlu, sesli, gerçek rulet masalı **Kumarhane Pro** geldi.
+> Bu sürüm **Kumarhane'yi baştan yeniler** (animasyonlu, sesli, gerçek rulet masalı **Kumarhane Pro**; eski 24 oyunluk salon kaldırıldı) ve ilk kez **Linux sürümünü** getirir.
 
 ## Bu sürümde neler var?
 
@@ -23,6 +23,22 @@ Eski 24 oyunluk klasik salon **tamamen kaldırıldı**. Kumarhane sekmesi artık
 - Kayıt dosyasına yalnızca yeni bir `casino_pro_history` listesi eklenir; eski kayıtlar sorunsuz açılır.
 - TR + EN, üç tema (Koyu / Açık / Yüksek Kontrast).
 
+### 🐧 Linux sürümü (ilk kez!)
+- **`CEOCompany_Linux_v0.9.7.zip`** — Windows sürümüyle aynı oyun, aynı kayıt biçimi, aynı `CEOCompany.pck`:
+  - `CEOCompany.x86_64` (64-bit ELF çalıştırılabilir dosya)
+  - `CEOCompany.pck` (oyun verisi — x86_64 ile aynı klasörde olmalı)
+  - `run.sh` (başlatıcı; gerekirse çalıştırma iznini kendisi verir)
+  - `README.txt`, `ONLINE_SETUP.md`
+- **Çalıştırma:** zip'i çıkar, ardından terminalde:
+  ```bash
+  chmod +x CEOCompany.x86_64
+  ./CEOCompany.x86_64
+  ```
+  ya da kısayol: `sh run.sh` (dosya yöneticisinden çift tıklama bazı masaüstlerinde çalışmaz; izin için `chmod +x` gerekir).
+- **Gereksinimler:** 64-bit Linux (glibc 2.31+; Ubuntu 20.04 / Debian 11 / Fedora 33 ve sonrası), OpenGL 3.3 uyumlu ekran kartı (veya Vulkan), ses için PulseAudio/PipeWire. X11 ve Wayland (XWayland üzerinden).
+- **Kayıtlar:** `~/.local/share/godot/app_userdata/CEO Company/` — Windows'taki kayıtlar cihaza bağlı olduğu için Linux'a taşınmaz (güvenlik özelliği); Linux'ta yeni şirketle başlarsın, giriş/online özellikler aynen çalışır.
+- **Güncelleme:** Linux'ta oyun içi otomatik güncelleyici çalışmaz (şu an Windows'a özeldir). Yeni sürümde bu sayfadaki yeni Linux zip'ini indirip aynı klasöre çıkarman yeterli; kayıtların korunur. Her yeni sürümde Windows ve Linux paketleri birlikte yayımlanır.
+
 ### ⚙️ Yönetici → Kumarhane (oranlar)
 - **Yönetici Paneli → Kumarhane** artık Kumarhane Pro'nun oranlı oyunlarını listeler: **Slot 777 (%28), Blackjack (%46), Plinko (%48), Şans Çarkı (%33), Yazı Tura (%49)** — her biri ±1 / ±5 ile ayrı ayrı ayarlanır, anında geçerli.
 - Hızlı ayarlar: Oyuncu Dostu (×1.2), Ev Avantajı (×0.8), Varsayılana Dön. Her satırda kazanma oranı, getiri (RTP) ve ortalama ödeme görünür.
@@ -41,7 +57,7 @@ Eski 24 oyunluk klasik salon **tamamen kaldırıldı**. Kumarhane sekmesi artık
 - **Duman testi:** 354/354 OK (Kumarhane Pro çekirdeği, oranlar, TR/EN metinler).
 - Her iki test de gerçek oyuncu kayıtlarına dokunmaz: başta yedekler, sonda geri koyar.
 
-## Dosyalar
+## Dosyalar (Windows paketi)
 
 | Dosya | Açıklama |
 |---|---|
@@ -50,9 +66,24 @@ Eski 24 oyunluk klasik salon **tamamen kaldırıldı**. Kumarhane sekmesi artık
 | `README.txt` | Kısa kullanım notları |
 | `ONLINE_SETUP.md` | Online altyapı (Supabase) kurulum kılavuzu |
 
-**SHA-256** — `CEOCompany_Windows_v0.9.7.zip`: `d6e516f1488f1076f38c6b0aa42e7a4d60925904c22124b02c806d6e6c968552`
+## Dosyalar (Linux paketi)
+
+| Dosya | Açıklama |
+|---|---|
+| `CEOCompany.x86_64` | Oyun (Linux 64-bit; `chmod +x` gerekir) |
+| `CEOCompany.pck` | Oyun verisi — x86_64 ile aynı klasörde olmalı (Windows paketiyle birebir aynı dosya) |
+| `run.sh` | Başlatıcı: `sh run.sh` |
+| `README.txt` | Kısa kullanım notları |
+| `ONLINE_SETUP.md` | Online altyapı (Supabase) kurulum kılavuzu |
+
+**SHA-256** — `CEOCompany_Windows_v0.9.7.zip`: `25d1417abe7cd145465bcf16f2c806d11b24a24b999c7d5fce1ea706e3dfd0da`
+**SHA-256** — `CEOCompany_Linux_v0.9.7.zip`: `c790de930969ecab9886a5b7c51c1747fd51606bc3ec86bdb48272e50ff5960f`
 **SHA-256** — `CEOCompany.exe`: `14faed10dbbe1e3c0a0c8e34b20087995cf8b4d084ba49465d9690fa5379f7d1`
+**SHA-256** — `CEOCompany.x86_64`: `b82e14a8372e07ac58abf333459175bbe2c156e2c66258390dcc7adb4900a535`
 **SHA-256** — `CEOCompany.pck`: `e55ddae70ff3c023785e8c8cf3d57f34ded81a039a4914b5337a711018b75077`
+
+Doğrulamak için (PowerShell): `Get-FileHash .\CEOCompany_Windows_v0.9.7.zip -Algorithm SHA256`
+Linux'ta: `sha256sum CEOCompany_Linux_v0.9.7.zip`
 
 ## Kontroller
 
@@ -63,14 +94,14 @@ Eski 24 oyunluk klasik salon **tamamen kaldırıldı**. Kumarhane sekmesi artık
 
 - Kumarhane yalnızca oyun içi paradır; gerçek parayla ilgisi yoktur. Oranlar yönetici tarafından ayarlanır ve oyun ekranında gösterilir.
 - Rulet gerçek Avrupa ruleti kurallarına göre çalışır. Tüm oyunlarda sonuçlar rastgeledir; kazanma oranı uzun vadeli bir eğilimdir, tek turda garanti değildir.
-- Kayıtlar: `%APPDATA%\Godot\app_userdata\CEO Company\saves\` — güncellemeler kayıtlara dokunmaz.
+- Kayıtlar: Windows `%APPDATA%\Godot\app_userdata\CEO Company\saves\` · Linux `~/.local/share/godot/app_userdata/CEO Company/saves/` — güncellemeler kayıtlara dokunmaz.
 - Destek olmak istersen: [buymeacoffee.com/ceocompany](https://buymeacoffee.com/ceocompany) ☕
 
 ---
 
 # English (US)
 
-**CEO Company** is a deep, panel-driven business empire simulation. Start with $35,000, grow your company, fight rivals and break into the world's richest. Godot 4.8 · Windows 64-bit · Turkish + English (US) · 3 themes.
+**CEO Company** is a deep, panel-driven business empire simulation. Start with $35,000, grow your company, fight rivals and break into the world's richest. Godot 4.8 · **Windows + Linux 64-bit** · Turkish + English (US) · 3 themes.
 
 **What's new in v0.9.7**
 
@@ -81,6 +112,7 @@ Eski 24 oyunluk klasik salon **tamamen kaldırıldı**. Kumarhane sekmesi artık
   - **Plinko** (12 rows, 13 buckets up to 10x), **Wheel of Fortune** (12 segments: 2x, 3x, 5x, empty) and **Coin Flip** (1.95x).
 - **Synthesized sound effects** (all 21 built in; drop `.ogg/.wav/.mp3` files with matching names into `assets/casino_sfx/` to override). Sound on/off button in the hall.
 - **Admin → Casino:** tune the win rate of each chance-based game individually — Slots 777 (28), Blackjack (46), Plinko (48), Wheel (33), Coin Flip (49) — with ±1 / ±5 buttons, quick presets (Player Friendly ×1.2, House Edge ×0.8, Reset) and live RTP/payout columns. 0% never wins, 100% always wins. **Roulette is real European roulette** (house edge 2.7%) and is not affected by the odds.
+- **Linux build (first time):** `CEOCompany_Linux_v0.9.7.zip` contains `CEOCompany.x86_64`, the very same `CEOCompany.pck` as the Windows package, a `run.sh` launcher, README and online guide. Run with `chmod +x CEOCompany.x86_64 && ./CEOCompany.x86_64` (or `sh run.sh`). Needs 64-bit Linux with glibc 2.31+ (Ubuntu 20.04 / Debian 11 / Fedora 33 or newer), OpenGL 3.3 (or Vulkan), PulseAudio/PipeWire; X11 and Wayland via XWayland. Saves live under `~/.local/share/godot/app_userdata/CEO Company/`. The in-game auto-updater is Windows-only; on Linux download the new Linux zip and extract it over the same folder — saves are kept. Every future release will ship both Windows and Linux packages together.
 - Shared cash, ledger, casino stats, the daily "play one casino game" task and achievements all work as before. Saves gain a single new `casino_pro_history` list; old saves open without changes.
 - Tests: Casino Pro 122/122, smoke 354/354. Both back up and restore real player data.
 
