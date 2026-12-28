@@ -5,21 +5,21 @@
 
 Godot **4.8** · Windows (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu / Açık / Yüksek Kontrast)
 
-[![İndir](https://img.shields.io/badge/İndir-v0.9.6-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir](https://img.shields.io/badge/İndir-v0.9.7-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
 [![Bağış](https://img.shields.io/badge/%E2%98%95_Bize_bir_kahve_%C4%B1smarla-fbbf24?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ceocompany)
 
 ![Ana ekran](docs/screens/01_start.png)
 
 ## İndir & Oyna
 
-1. [**Son sürümü indir**](https://github.com/haktzn/ceo-company/releases/latest) → `CEOCompany_Windows_v0.9.6.zip`
+1. [**Son sürümü indir**](https://github.com/haktzn/ceo-company/releases/latest) → `CEOCompany_Windows_v0.9.7.zip`
 2. Zip'i bir klasöre çıkar.
 3. `CEOCompany.exe` dosyasına çift tıkla. Kurulum gerekmez. (`CEOCompany.pck` dosyası exe ile aynı klasörde kalmalı.)
 
 > İlk açılışta Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir (exe henüz dijital imzalı değil): **More info → Run anyway**.
 
 - Oyun açılışta yeni sürüm olup olmadığını kendisi denetler; güncellemeler **kayıtlarına dokunmaz**.
-- İndirdiğin dosyanın değiştirilmediğinden emin olmak istersen: `SHA256SUMS_v0.9.6.txt` dosyasındaki özeti `Get-FileHash .\CEOCompany_Windows_v0.9.6.zip -Algorithm SHA256` çıktısıyla karşılaştır.
+- İndirdiğin dosyanın değiştirilmediğinden emin olmak istersen: `SHA256SUMS_v0.9.7.txt` dosyasındaki özeti `Get-FileHash .\CEOCompany_Windows_v0.9.7.zip -Algorithm SHA256` çıktısıyla karşılaştır.
 
 ### Kontroller
 
@@ -31,7 +31,7 @@ Godot **4.8** · Windows (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu
 
 ## Öne Çıkanlar
 
-- **Kumarhane (v0.9.6):** 24 oyunluk salon — slot, rulet, blackjack, poker, zar, keno, at yarışı, crash, plinko, penaltı… Kazanma oranları Yönetici Paneli'nden oyun oyun ayarlanır ve oyun ekranında gösterilir.
+- **Kumarhane Pro (v0.9.7):** Animasyonlu salon — 5 makaralı 20 çizgili Slot 777 (joker + dağınık), gerçek Avrupa ruleti çarkı ve tıklanabilir bahis masası, karta dokunmalı Blackjack (çek/dur/iki katı), Plinko, Şans Çarkı ve Yazı Tura. Prosedürel ses efektleri, üç tema, TR/EN. Kazanma oranları Yönetici Paneli'nden oyun oyun ayarlanır; rulet gerçek kurallarla çalışır.
 - **Klan (v0.9.6):** Kendi klanını kur ya da katıl; üyelere günlük destek gönder, klandan destek iste, kasaya bağış yap; her klan seviyesi +%1 kalıcı gelir primi.
 - **122 rastgele olay, 30 Başarım, günlük giriş serisi, Sıcak Fırsatlar ve Akıllı Otomasyon (v0.9.6).**
 - **Öğretici:** İlk açılışta 12 adımlık interaktif tur — her adım ilgili sekmeyi açar, atlanabilir, Ayarlar'dan istediğin an tekrar başlatılır.
@@ -65,7 +65,9 @@ Godot **4.8** · Windows (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu
 ![Şirketlerim](docs/screens/04_mycompanies.png)
 ![Online Liderlik](docs/screens/04_online.png)
 ![Ayarlar - Görüntü ve Ekran](docs/screens/04_settings_display.png)
-![Kumarhane](docs/screens/04_casino.png)
+![Kumarhane Pro](docs/screens/04_casino.png)
+![Rulet masası](docs/screens/04_casino_roulette.png)
+![Blackjack](docs/screens/04_casino_blackjack.png)
 ![Klan](docs/screens/04_clan.png)
 ![Başarımlar](docs/screens/04_achievements.png)
 ![Geri Bildirim](docs/screens/04_feedback.png)
@@ -77,7 +79,8 @@ Tüm sürümler ve ayrıntılı değişiklik notları: [**Releases**](https://gi
 
 | Sürüm | Özet |
 |---|---|
-| **v0.9.6** | 24 oyunluk **Kumarhane** (yönetici oranları ayarlayabilir), **Klan** sistemi (destekleşme + gelir primi), **+100 rastgele olay** (122 toplam), 30 **Başarım**, günlük giriş ödülü, Sıcak Fırsatlar, Akıllı Otomasyon |
+| **v0.9.7** | **Kumarhane Pro**: 24 oyunluk eski salon kaldırıldı; animasyonlu Slot 777 (20 çizgi), gerçek Avrupa ruleti, Blackjack, Plinko, Şans Çarkı, Yazı Tura + ses efektleri; Yönetici oranları yeni salona göre |
+| v0.9.6 | 24 oyunluk **Kumarhane** (yönetici oranları ayarlayabilir), **Klan** sistemi (destekleşme + gelir primi), **+100 rastgele olay** (122 toplam), 30 **Başarım**, günlük giriş ödülü, Sıcak Fırsatlar, Akıllı Otomasyon |
 | v0.9.5 | 12 adımlık öğretici (Ayarlar'dan tekrar), günlük 3 görev, duruma göre konuşan danışman, otomatik online liderlik + günlük kâr/zarar sütunu, 23 rastgele olay, düzleştirilmiş şirket değeri, tam ekran/çözünürlük, yönetici borsa müdahalesi |
 | v0.9.4 | Kaynak kodu özel depoya alındı; gizlilik/güvenlik/sürüm belgeleri herkese açık; SHA-256 özetleri; oyun içi lisans satırı |
 | v0.9.3 | Geri bildirim ekranı tamamen Türkçe; menü ikonları yazıyla tam hizalı; sol altta bağış kutusu |

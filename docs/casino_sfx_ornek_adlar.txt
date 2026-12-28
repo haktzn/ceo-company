@@ -1,0 +1,31 @@
+CASINO PRO — SES DOSYALARI (isteğe bağlı)
+===========================================
+
+Casino Pro'nun tüm sesleri kendi içinde sentezlenir; hiçbir dosya koymasan da sesler çalışır.
+Mulato'nun "278 Video Slot Machine Sound Effects" paketinden (veya başka bir paketten) indirdiğin
+.ogg / .wav / .mp3 dosyalarını bu klasöre (assets/casino_sfx/) AŞAĞIDAKİ ADLARLA kopyalarsan,
+oyun aynı anda o dosyayı çalmaya başlar (dosya önceliklidir, sentez yedeğe düşer).
+
+Dosya adı        Ne zaman çalar                                   Öneri (pakette arayabileceğin tür)
+---------------  ------------------------------------------------  ------------------------------------------
+click.ogg        Menü / sekme / fiş seçimi                           hafif kısa "tık"
+hover.ogg        (şu an sentez; istersen bağlanır)                  çok kısa yumuşak "tık"
+chip.ogg         Rulet masasına fiş koyma / hızlı fiş               fiş / chip tıkırtısı
+spin.ogg         Slot çevirme başlangıcı, çark dönüşü               makara fırlatma, "whoosh"
+reel_tick.ogg    Slot makaraları dönerken (hızlı tekrar)            makara geçiş tıkı
+reel_stop.ogg    Slot makaraları sırayla dururken (5 kez)           makara durma "tok"
+win_small.ogg    Küçük kazanç (2x – 5x altı)                        kısa kazanç / coin
+win_big.ogg      Büyük kazanç (5x – 20x)                            uzun kazanç / fanfar
+jackpot.ogg      İkramiye (20x ve üzeri)                            jackpot / büyük kutlama
+lose.ogg         Kayıp                                              kısa "üzücü" inen ton
+card_deal.ogg    Blackjack kart dağıtma (her kart)                  kart kaydırma / dağıtma
+card_flip.ogg    Krupiyenin kapalı kartı açılırken                  kart çevirme
+roulette_spin.ogg Rulet çarkı dönüşü                                çark / rulet dönüşü
+ball_tick.ogg    Top ceplerin üzerinden geçerken (hızlı)           bilye tıkırtısı
+ball_drop.ogg    Top cebe oturunca                                   bilye düşme / tık
+peg.ogg          Plinko topu her çiviye çarpınca (12 kez)           pinball / küçük tık
+bucket.ogg       Plinko topu kovaya düşünce                         kova / "plop"
+wheel_tick.ogg   Şans çarkı dönerken                                çark tıkı
+wheel_stop.ogg   Şans çarkı durunca                                 çark durma / ding
+coin_tick.ogg    Yazı tura havada dönerken                          metalik tık
+coin_land.ogg    Yazı tura yere düşünce                             para düşme / "clink"
