@@ -29,10 +29,12 @@ Dünya seninle birlikte yaşar: 1.600 şirket, 6.000 milyarder, 300'den fazla hi
 **Giriş / Hesap**
 - Misafir olarak hemen oyna; ya da e-posta + şifre, **Google** veya **Discord** ile giriş yap (online mod için Ayarlar → Online'dan ücretsiz Supabase projeni bağla).
 - Online Liderlik Tablosu: skorunu gönder, dünyadaki oyuncularla yarış.
+- **Sohbet (Discord tarzı):** Genel Sohbet'te herkesle yazış; etiketle (`#XXXXXX`) arkadaş ekle, direkt mesaj gönder; mikrofona basıp **sesli mesaj** kaydet ve gönder (en fazla 12 sn). Arkadaşların çevrimiçi mi gör, okunmamış rozetlerini takip et. (Google / Discord / e-posta hesabı gerekir.)
 
 **Nasıl oynanır**
 - Kurulum yok: indir, `CEOCompany.exe` dosyasına çift tıkla.
-- Windows 10/11 (64-bit). Fare ile oynanır; Boşluk = duraklat, 1x/2x = hız.
+- Windows 10/11 (64-bit) veya Linux x86_64 (glibc 2.31+; chmod +x CEOCompany.x86_64 → ./CEOCompany.x86_64 ya da sh run.sh). Fare ile oynanır; Boşluk = duraklat, 1x/2x = hız.
+- Her sürüm Windows ve Linux için birlikte yayımlanır (iki ayrı zip).
 - Bir oyun günü normalde 60 gerçek saniyedir.
 
 **Not:** Tüm şirket, marka ve kişi isimleri parodi/kurgusaldır; gerçek kişi ve kurumlarla ilgisi yoktur.
@@ -53,20 +55,21 @@ The world lives with you: 1,600 companies, 6,000 billionaires and 300+ stocks mo
 - World's Richest list with daily gainers and losers
 - Media Center: buy TV channels with 4 formats (News, Market, Celeb, Sports), rotating anchors, interviews, live captions, gibberish voices
 - Boardroom: meeting room, board of directors, CEO inbox, rivals
-- Shady deals: tax evasion, bribery, insider trading, fraud — risk, investigation, trial, prison and limited intervention
-- Goals, random events, milestones
+- Shady deals: tax evasion, bribery, insider trading, fraud - risk, investigation, trial, prison and limited intervention
+- Goals, 122 random events, milestones, 30 achievements
+- **Chat (Discord-style):** General Chat where every signed-in player can write, add friends by tag (`#XXXXXX`), direct messages, and **voice messages** recorded with your microphone (up to 12 seconds) and played back by the other side; online presence and unread badges
 - Turkish + English (US), 3 themes, 10 company logos, HQ selection
 
 **Sign-in:** play as a guest, or sign in with email/password, Google or Discord (connect your free Supabase project in Settings → Online for cloud sign-in and the online leaderboard).
 
-**How to play:** no install needed — download, run `CEOCompany.exe` (Windows 10/11 64-bit). Mouse-driven; Space = pause, 1x/2x = speed. One game day is 60 real seconds.
+**How to play:** no install needed - download, run `CEOCompany.exe` (Windows 10/11 64-bit) or `chmod +x CEOCompany.x86_64 && ./CEOCompany.x86_64` (Linux x86_64, or `sh run.sh`). Every release ships Windows and Linux zips together. Mouse-driven; Space = pause, 1x/2x = speed. One game day is 60 real seconds. Chat and voice messages need a Google/Discord/email sign-in; a microphone is optional.
 
 **Note:** all company, brand and person names are fictional parodies.
 
 ---
 
 ## Etiketler (tags)
-simulation, tycoon, management, business, idle, economy, strategy, singleplayer, windows, turkish
+simulation, tycoon, management, business, idle, economy, strategy, singleplayer, windows, linux, turkish
 
 ## Tür / Category
 Simulation (veya Strategy)

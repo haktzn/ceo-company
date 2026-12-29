@@ -5,8 +5,8 @@
 
 Godot **4.8** · **Windows + Linux** (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu / Açık / Yüksek Kontrast)
 
-[![İndir — Windows](https://img.shields.io/badge/İndir-v0.9.7_Windows-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
-[![İndir — Linux](https://img.shields.io/badge/İndir-v0.9.7_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Windows](https://img.shields.io/badge/İndir-v0.9.8_Windows-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Linux](https://img.shields.io/badge/İndir-v0.9.8_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
 [![Bağış](https://img.shields.io/badge/%E2%98%95_Bize_bir_kahve_%C4%B1smarla-fbbf24?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ceocompany)
 
 ![Ana ekran](docs/screens/01_start.png)
@@ -17,7 +17,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### 🪟 Windows 10/11 (64-bit)
 
-1. `CEOCompany_Windows_v0.9.7.zip` dosyasını indir ve bir klasöre çıkar.
+1. `CEOCompany_Windows_v0.9.8.zip` dosyasını indir ve bir klasöre çıkar.
 2. `CEOCompany.exe` dosyasına çift tıkla. Kurulum gerekmez. (`CEOCompany.pck` dosyası exe ile aynı klasörde kalmalı.)
 3. İlk açılışta Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir (exe henüz dijital imzalı değil): **More info → Run anyway**.
 
@@ -25,7 +25,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### 🐧 Linux (x86_64)
 
-1. `CEOCompany_Linux_v0.9.7.zip` dosyasını indir ve bir klasöre çıkar.
+1. `CEOCompany_Linux_v0.9.8.zip` dosyasını indir ve bir klasöre çıkar.
 2. Terminalde o klasöre gir ve çalıştırma iznini ver:
    ```bash
    chmod +x CEOCompany.x86_64
@@ -38,7 +38,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### Dosya bütünlüğü
 
-- `SHA256SUMS_v0.9.7.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v0.9.7.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v0.9.7.zip`.
+- `SHA256SUMS_v0.9.8.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v0.9.8.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v0.9.8.zip`.
 - `CEOCompany.pck` Windows ve Linux paketlerinde birebir aynıdır (aynı derleme).
 
 ### Kontroller
@@ -51,6 +51,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ## Öne Çıkanlar
 
+- **Sohbet — Discord tarzı (v0.9.8):** Sol menü → **Sohbet**. Üç sütunlu salon: **Genel Sohbet** (girişli herkesin yazdığı ortak kanal), **Direkt Mesajlar** ve **Arkadaşlar** paneli. Etiketinle (`#XXXXXX`) arkadaş ekle, ad veya etiketle oyuncu ara, gelen istekleri kabul et/reddet. Arkadaşlarınla özel DM'de yazış; **mikrofona basıp konuşarak sesli mesaj** gönder (en fazla 12 sn), karşı taraf "Oynat" ile dinlesin. Okunmamış DM ve istek rozetleri kenar çubuğunda görünür. Google / Discord / e-posta hesabı gerekir (misafir ve yerel hesap kapı ekranı görür); DM'ler ve arkadaşlıklar sunucuda Row Level Security ile korunur.
 - **Kumarhane Pro (v0.9.7):** Animasyonlu salon — 5 makaralı 20 çizgili Slot 777 (joker + dağınık), gerçek Avrupa ruleti çarkı ve tıklanabilir bahis masası, karta dokunmalı Blackjack (çek/dur/iki katı), Plinko, Şans Çarkı ve Yazı Tura. Prosedürel ses efektleri, üç tema, TR/EN. Kazanma oranları Yönetici Paneli'nden oyun oyun ayarlanır; rulet gerçek kurallarla çalışır.
 - **Klan (v0.9.6):** Kendi klanını kur ya da katıl; üyelere günlük destek gönder, klandan destek iste, kasaya bağış yap; her klan seviyesi +%1 kalıcı gelir primi.
 - **122 rastgele olay, 30 Başarım, günlük giriş serisi, Sıcak Fırsatlar ve Akıllı Otomasyon (v0.9.6).**
@@ -59,7 +60,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 - **Danışman Atlas:** Durumuna göre değişen, kendini yenileyen öneriler; "Başka Öneri" düğmesi ve ilgili sekmeye "Git" kısayolu.
 - **Online Liderlik:** Skor her oyun günü otomatik gönderilir; tabloda günlük kâr/zarar sütunu (▲/▼) ve kendini yenileme. Elle giriş yok.
 - **Tam ekran ve çözünürlük:** Pencere / Tam Ekran / Çerçevesiz + 1280×720 – 2560×1440; F11 ile hızlı geçiş.
-- **23 rastgele olay** (melek yatırımcı, siber saldırı, grev, magazin skandalı, halka arz söylentisi…) ve düzleştirilmiş şirket değeri.
+- **122 rastgele olay** (melek yatırımcı, siber saldırı, grev, magazin skandalı, halka arz söylentisi…) ve düzleştirilmiş şirket değeri.
 - **Şirketlerim:** Her şirket ayrı kaydedilir. Tek tıkla şirkete dön, yeni şirket kur (mevcutlar silinmez), silmek istersen iki adımlı onay. Oturum açık kaldığı sürece oyunu kapatıp açtığında en son oynadığın şirkete doğrudan devam edersin.
 - **İşletmeler & Alt Şirketler:** 7 işletme türü, 10 seviye; 1M $ değere ulaşınca en fazla 12 alt şirket kur, büyüt veya sat.
 - **Dünya haritası:** 6 bölge, 40+ ülke — her ülkenin vergisi, faizi, maliyeti ve geliri farklı.
@@ -99,7 +100,8 @@ Tüm sürümler ve ayrıntılı değişiklik notları: [**Releases**](https://gi
 
 | Sürüm | Özet |
 |---|---|
-| **v0.9.7** | **Kumarhane Pro** (animasyonlu Slot 777 20 çizgi, gerçek Avrupa ruleti, Blackjack, Plinko, Şans Çarkı, Yazı Tura + ses) ve **Linux sürümü** (Windows + Linux birlikte) |
+| **v0.9.8** | **Sohbet (Discord tarzı):** Genel Sohbet, arkadaş ekleme (etiket/arama), direkt mesajlar, sesli mesajlar (mikrofonla kayıt + oynatma), çevrimiçi durumu ve okunmamış rozetleri |
+| v0.9.7 | Kumarhane Pro (animasyonlu Slot 777 20 çizgi, gerçek Avrupa ruleti, Blackjack, Plinko, Şans Çarkı, Yazı Tura + ses) ve Linux sürümü (Windows + Linux birlikte) |
 | v0.9.6 | 24 oyunluk **Kumarhane** (yönetici oranları ayarlayabilir), **Klan** sistemi (destekleşme + gelir primi), **+100 rastgele olay** (122 toplam), 30 **Başarım**, günlük giriş ödülü, Sıcak Fırsatlar, Akıllı Otomasyon |
 | v0.9.5 | 12 adımlık öğretici (Ayarlar'dan tekrar), günlük 3 görev, duruma göre konuşan danışman, otomatik online liderlik + günlük kâr/zarar sütunu, 23 rastgele olay, düzleştirilmiş şirket değeri, tam ekran/çözünürlük, yönetici borsa müdahalesi |
 | v0.9.4 | Kaynak kodu özel depoya alındı; gizlilik/güvenlik/sürüm belgeleri herkese açık; SHA-256 özetleri; oyun içi lisans satırı |
@@ -127,17 +129,24 @@ Bu depo yalnızca **belgeler, sürüm notları, ekran görüntüleri ve indirme 
 
 - **Windows:** Windows 10 / 11 (64-bit) · Kurulum gerekmez, yönetici yetkisi gerekmez
 - **Linux:** 64-bit x86_64 dağıtım (glibc 2.31+; Ubuntu 20.04+, Debian 11+, Fedora 33+) · OpenGL 3.3 (veya Vulkan) · PulseAudio / PipeWire · X11 veya Wayland (XWayland)
-- İnternet isteğe bağlı: misafir olarak tamamen çevrimdışı oynanır; giriş, liderlik tablosu ve güncelleme için bağlantı gerekir (oyun içi otomatik güncelleyici şu an yalnızca Windows'ta)
+- İnternet isteğe bağlı: misafir olarak tamamen çevrimdışı oynanır; giriş, liderlik tablosu, sohbet ve güncelleme için bağlantı gerekir (oyun içi otomatik güncelleyici şu an yalnızca Windows'ta)
+- **Sohbet için:** Google / Discord / e-posta hesabı · sesli mesaj kaydı için mikrofon (isteğe bağlı; mikrofon yoksa yazılı sohbet çalışır)
 
 ## Sık Sorulanlar
 
 **Godot kurmam gerekiyor mu?** Hayır. Godot yalnızca geliştirme içindir; motor Windows'ta `CEOCompany.exe`, Linux'ta `CEOCompany.x86_64` dosyasının içine gömülüdür. Sadece zip'i çıkar ve oyunu başlat.
 
-**Linux'ta nasıl çalıştırırım?** `CEOCompany_Linux_v0.9.7.zip` dosyasını çıkar, `chmod +x CEOCompany.x86_64` ile izin ver ve `./CEOCompany.x86_64` (ya da `sh run.sh`) komutunu çalıştır. `CEOCompany.pck` aynı klasörde kalmalı.
+**Linux'ta nasıl çalıştırırım?** `CEOCompany_Linux_v0.9.8.zip` dosyasını çıkar, `chmod +x CEOCompany.x86_64` ile izin ver ve `./CEOCompany.x86_64` (ya da `sh run.sh`) komutunu çalıştır. `CEOCompany.pck` aynı klasörde kalmalı.
 
 **Linux'ta güncellemeler nasıl gelir?** Oyun içi otomatik güncelleyici şu an yalnızca Windows'ta etkindir. Linux'ta yeni sürüm bu sayfadaki yeni Linux zip'idir: indir, aynı klasöre çıkar, kayıtlar korunur. Her sürüm iki platform için birlikte yayımlanır.
 
 **Windows'taki kayıtlarım Linux'ta açılır mı?** Hayır. Kayıtlar cihaza ve hesaba bağlı imzalandığı için başka bilgisayara/işletim sistemine kopyalanamaz. Linux'ta yeni şirketle başlarsın; giriş, liderlik tablosu ve geri bildirim yine çalışır.
+
+**Sohbeti misafir olarak kullanabilir miyim?** Hayır. Genel Sohbet, arkadaş ekleme, direkt mesajlar ve sesli mesajlar için Google, Discord veya e-posta hesabıyla giriş yapman gerekir (istemcide "Sohbet için giriş yap" ekranı çıkar). Misafir olarak oyunun geri kalanını çevrimdışı oynamaya devam edebilirsin.
+
+**Sohbette sesli mesaj mı var, canlı sesli arama mı?** Şu an **sesli mesaj** var: mikrofon düğmesine bas, konuş (en fazla 12 saniye), tekrar basıp gönder; arkadaşın veya genel sohbetteki oyuncular "Oynat"a basıp dinler. Discord'daki gibi canlı sesli arama/oda henüz yoktur.
+
+**Genel Sohbet'teki mesajları kimler görür?** Giriş yapmış tüm oyuncular. Direkt mesajlar ve arkadaşlık istekleri ise yalnızca iki tarafın erişebildiği özel kayıtlardır. Lütfen genel sohbete kişisel bilgi yazma; uygunsuz mesajları Geri Bildirim ekranından bildirebilirsin.
 
 **Antivirüs / SmartScreen uyarısı çıkıyor, güvenli mi?** Exe dijital imzalı olmadığı için Windows ilk açılışta uyarabilir. Dosyaların SHA-256 özetlerini yayımlıyoruz; ayrıca Supabase haricinde hiçbir sunucuya bağlanılmaz.
 

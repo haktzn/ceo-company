@@ -1,8 +1,9 @@
 # CEO Company — Online Kurulum Kılavuzu (Supabase)
 
-> **DURUM (v0.9.6) — HER ŞEY KURULU VE ÇALIŞIYOR:**
+> **DURUM (v0.9.8) — HER ŞEY KURULU VE ÇALIŞIYOR:**
 > - **Supabase:** `https://mijkpyqczhnfwcmzyyhq.supabase.co` (publishable key oyunun içinde gömülü).
->   `leaderboard`, `players`, `events`, `feedback` tabloları + RLS kuruldu. E-posta + şifre girişi açık (e-posta onayı kapalı).
+>   `leaderboard`, `players`, `events`, `feedback`, `clans` tabloları + RLS kuruldu. E-posta + şifre girişi açık (e-posta onayı kapalı).
+> - **Sohbet (v0.9.8):** `chat_profiles`, `chat_friends`, `chat_messages` tabloları + RLS ve herkese açık `chat_voice` Storage bucket'ı kuruldu (aşağıdaki "Sohbet" bölümü). Canlı test: 30/30 RLS + 24/24 uçtan uca (arkadaşlık, DM, sesli mesaj yükleme/indirme).
 > - **Google ile giriş:** Google Cloud projesi `ceo-company`, OAuth client `CEO Company Web`
 >   (redirect: `https://mijkpyqczhnfwcmzyyhq.supabase.co/auth/v1/callback`), yayın durumu **In production**.
 >   Supabase → Providers → Google **ENABLED**. Uçtan uca test edildi (token döndü).
@@ -21,7 +22,7 @@ dünya çapında **Online Liderlik Tablosu**'nu açmak içindir. Hepsi **ücrets
 
 ## 0) Bu projede kurulu olan tablolar (SQL Editor'de çalıştırıldı)
 
-`leaderboard`, `players`, `events`, `feedback` tabloları ve Row Level Security politikaları:
+`leaderboard`, `players`, `events`, `feedback`, `clans` tabloları ve Row Level Security politikaları (sohbet tabloları için "Sohbet (v0.9.8)" bölümüne bak):
 
 ```sql
 -- Liderlik tablosu (herkes okur, herkes kendi satırını yazabilir)
@@ -31,14 +32,14 @@ create table if not exists public.leaderboard (
   provider text default '', daily_change numeric not null default 0,
   updated_at timestamptz not null default now()
 );
--- v0.9.6: günlük kâr/zarar sütunu (eski kurulumlarda tek satır yeterli)
+-- v0.9.7: günlük kâr/zarar sütunu (eski kurulumlarda tek satır yeterli)
 alter table public.leaderboard add column if not exists daily_change numeric not null default 0;
 alter table public.leaderboard enable row level security;
 create policy "leaderboard_read_all" on public.leaderboard for select using (true);
 create policy "leaderboard_insert_all" on public.leaderboard for insert with check (true);
 create policy "leaderboard_update_all" on public.leaderboard for update using (true) with check (true);
 
--- Klanlar (v0.9.6: oyuncuların kurduğu klanlar; herkes okur, herkes kendi klanını yazar)
+-- Klanlar (v0.9.7: oyuncuların kurduğu klanlar; herkes okur, herkes kendi klanını yazar)
 create table if not exists public.clans (
   id text primary key,
   name text not null,
@@ -95,6 +96,109 @@ grant select, insert on public.events to anon, authenticated;
 grant select, insert on public.feedback to anon, authenticated;
 grant usage, select on all sequences in schema public to anon, authenticated;
 ```
+
+---
+
+## Sohbet (v0.9.8) — Discord tarzı sohbet, arkadaşlık, DM ve sesli mesaj
+
+Bu projede **kurulu ve test edilmiş** sohbet şeması. Başka bir Supabase projesine taşırken SQL Editor'de tek tek çalıştır (RLS politikaları `authenticated` rolüne kapıyı açar; `anon` / publishable key tek başına sohbeti okuyamaz).
+
+```sql
+-- 1) Profiller (her girişli oyuncu kendi satırını yazar; herkes okur)
+create table if not exists public.chat_profiles (
+  user_id uuid primary key, name text not null default 'Oyuncu',
+  tag text not null unique, color text not null default '#3b82f6',
+  company text not null default '', last_seen timestamptz not null default now(),
+  created_at timestamptz not null default now()
+);
+alter table public.chat_profiles enable row level security;
+create policy chat_profiles_read on public.chat_profiles for select to authenticated using (true);
+create policy chat_profiles_insert on public.chat_profiles for insert to authenticated with check (user_id = auth.uid());
+create policy chat_profiles_update on public.chat_profiles for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy chat_profiles_delete on public.chat_profiles for delete to authenticated using (user_id = auth.uid());
+grant select, insert, update, delete on public.chat_profiles to authenticated;
+
+-- 2) Arkadaşlıklar (user_low < user_high; yalnızca iki taraf görür/yazar)
+create table if not exists public.chat_friends (
+  id bigserial primary key, user_low uuid not null, user_high uuid not null,
+  requested_by uuid not null, status text not null default 'pending'
+    check (status in ('pending','accepted','declined')),
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+  unique (user_low, user_high), check (user_low < user_high),
+  check (requested_by = user_low or requested_by = user_high)
+);
+alter table public.chat_friends enable row level security;
+create policy chat_friends_read on public.chat_friends for select to authenticated
+  using (auth.uid() = user_low or auth.uid() = user_high);
+create policy chat_friends_insert on public.chat_friends for insert to authenticated
+  with check (requested_by = auth.uid() and (auth.uid() = user_low or auth.uid() = user_high));
+create policy chat_friends_update on public.chat_friends for update to authenticated
+  using (auth.uid() = user_low or auth.uid() = user_high)
+  with check (auth.uid() = user_low or auth.uid() = user_high);
+create policy chat_friends_delete on public.chat_friends for delete to authenticated
+  using (auth.uid() = user_low or auth.uid() = user_high);
+grant select, insert, update, delete on public.chat_friends to authenticated;
+grant usage, select on sequence public.chat_friends_id_seq to authenticated;
+
+-- 3) Mesajlar (genel kanal + direkt mesajlar; sesli mesaj satırı Storage yolunu tutar)
+create table if not exists public.chat_messages (
+  id bigserial primary key, channel text not null, sender_id uuid not null,
+  recipient_id uuid, sender_name text not null default '', sender_tag text not null default '',
+  sender_color text not null default '#3b82f6', kind text not null default 'text'
+    check (kind in ('text','voice')), body text not null default '',
+  audio_path text not null default '', duration_ms integer not null default 0,
+  created_at timestamptz not null default now(),
+  check ((channel = 'global' and recipient_id is null) or (channel like 'dm:%' and recipient_id is not null)),
+  check ((kind = 'text' and char_length(body) between 1 and 500)
+      or (kind = 'voice' and audio_path <> '' and char_length(audio_path) < 300))
+);
+alter table public.chat_messages enable row level security;
+create policy chat_messages_read on public.chat_messages for select to authenticated
+  using (channel = 'global' or sender_id = auth.uid() or recipient_id = auth.uid());
+-- DM: kanal adı iki tarafın kimliğiyle birebir eşleşmeli ve taraflar arkadaş olmalı
+create policy chat_messages_insert on public.chat_messages for insert to authenticated
+  with check (
+    sender_id = auth.uid() and (
+      (channel = 'global' and recipient_id is null)
+      or (
+        channel like 'dm:%' and recipient_id is not null and recipient_id <> sender_id
+        and channel = 'dm:' || least(sender_id, recipient_id)::text || ':' || greatest(sender_id, recipient_id)::text
+        and exists (
+          select 1 from public.chat_friends f
+          where f.status = 'accepted'
+            and f.user_low = least(chat_messages.sender_id, chat_messages.recipient_id)
+            and f.user_high = greatest(chat_messages.sender_id, chat_messages.recipient_id)
+        )
+      )
+    )
+  );
+create policy chat_messages_delete on public.chat_messages for delete to authenticated
+  using (sender_id = auth.uid() or (auth.jwt() ->> 'email') = 'yonetici-epostan@ornek.com');
+grant select, insert, delete on public.chat_messages to authenticated;
+grant usage, select on sequence public.chat_messages_id_seq to authenticated;
+create index if not exists chat_messages_channel_id_idx on public.chat_messages (channel, id desc);
+create index if not exists chat_messages_recipient_idx on public.chat_messages (recipient_id, id desc);
+
+-- 4) Sesli mesajlar: herkese açık okuma, yazma yalnızca kendi <uid>/ klasörüne
+insert into storage.buckets (id, name, public) values ('chat_voice', 'chat_voice', true)
+  on conflict (id) do update set public = true;
+create policy chat_voice_read on storage.objects for select to public using (bucket_id = 'chat_voice');
+create policy chat_voice_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'chat_voice' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy chat_voice_update on storage.objects for update to authenticated
+  using (bucket_id = 'chat_voice' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy chat_voice_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'chat_voice' and (storage.foldername(name))[1] = auth.uid()::text);
+```
+
+**Nasıl çalışır?**
+- Sohbet yalnızca **Google / Discord / e-posta** ile giriş yapıldığında açılır (misafir ve yerel hesap kapı ekranı görür). İlk açılışta profil (`ad #XXXXXX` etiketi) oluşturulur; yaklaşık 25 saniyede bir "son görülme" tazelenir.
+- **Genel Sohbet:** girişli herkesin yazdığı kanal. Yeni mesajlar ~2,5 saniyede bir çekilir (polling); mesaj gönderince hemen görünür.
+- **Arkadaşlar:** etiketle ekleme (`#XXXXXX`), ad/etiketle arama, gelen isteği kabul/reddetme, arkadaştan çıkarma. Arkadaş listesi çevrimiçileri üstte gösterir.
+- **Direkt mesaj:** yalnızca arkadaşlarla açılır; sunucu RLS'i DM'i yalnızca taraflara okutur ve DM'e yalnızca arkadaş çiftleri yazabilir.
+- **Sesli mesaj:** "Ses Kaydet" → konuş (en fazla 12 sn) → tekrar bas → WAV (16-bit mono, 44.1 kHz ise 22.05 kHz'e indirilir) `chat_voice/<uid>/v_<zaman>_<rastgele>.wav` adresine yüklenir ve mesaj satırı eklenir. Karşı taraf "Oynat"a basınca dosya indirilir, `AudioStreamWAV.load_from_buffer` ile çalınır ve son 24 kayıt önbellekte tutulur. **Canlı sesli arama/oda yoktur.**
+- **Testler:** `tests/chat_test.tscn` (71 kontrol; ağsız, sahte sunucu yanıtlarıyla) her derlemede çalışır. `tests/chat_live_test.tscn` (24 kontrol; gerçek Supabase'e iki geçici hesapla bağlanır, sonunda tüm test verisini siler) isteğe bağlıdır ve standart derleme hattına dahil değildir.
+- **Sorun giderme:** "Sohbet tabloları sunucuda kurulu değil" → yukarıdaki SQL'i çalıştır. "Sesli mesaj yüklenemedi" → `chat_voice` bucket'ı ve Storage politikaları. Oturum hatası → çıkış yapıp yeniden giriş yap.
 
 ---
 
@@ -199,6 +303,7 @@ en güncel skoru yazılır.
 - **Online Liderlik Tablosu** (sol menü → Online Liderlik):
   - **Skorumu Gönder** → mevcut şirket değerini tabloya yazar.
   - **Yenile** → dünyadaki ilk 100 skoru getirir.
+- **Sohbet** (sol menü → Sohbet): genel sohbet, arkadaş ekleme, direkt mesajlar ve sesli mesajlar. Giriş yapılmış Supabase oturumu gerekir; ayrıntılar yukarıdaki "Sohbet (v0.9.8)" bölümünde.
 - Supabase yapılandırılmadıysa aynı ekran yerel tabloyu gösterir.
 
 ---
