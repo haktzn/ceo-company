@@ -207,6 +207,25 @@ end $$;
 
 ---
 
+## Topluluk & Düzeltmeler (v1.4.0) — genel ayarlar, klan desteği, sesli arama
+
+Şema tek dosyadır: [`docs/COMMUNITY_v1.4.sql`](COMMUNITY_v1.4.sql) (idempotent; bu projede **SQL Editor'de çalıştırıldı** → `community_v14_ok`). İçerik:
+
+1. **`game_config`** (key, value jsonb, updated_by, updated_at) — yönetici genel ayarları (şu an yalnız `casino_odds` = kumarhane kazanma oranları). RLS: `select to authenticated`; yazma yalnız **`admin_set_config(p_key, p_value)`** RPC'siyle (yönetici e-postası JWT'den doğrulanır; diğerleri `admin_only`).
+2. **`market_shocks`** (id, ticker, pct, note, created_by, created_at) — yöneticinin borsa müdahaleleri (`ticker=''` → tüm piyasa; `pct` −0.9…+4.0). Yazma yalnız **`admin_market_shock(p_ticker, p_pct, p_note)`** ile. İstemci (`Online.fetch_global_config`, 15 sn'de bir + açılışta) yeni id'leri **oyun başladıktan sonraki** (`cfg_shock_since` → `cfg_last_shock`) sırayla uygular; oyundan önceki müdahaleler tekrar oynatılmaz.
+   - Yönetici panelindeki "GLOBAL · tüm oyunculara yayınlanıyor" rozeti, yönetici hesabıyla **çevrimiçi** olunduğunu gösterir; çevrimdışıyken değişiklikler yalnız bu cihazda kalır.
+   - Yönetici RPC'lerinin olumlu yolu bu ortamda canlı denenemedi (yönetici oturumu açılamadı); yetkisiz erişim `admin_only` ile reddedilir (canlı doğrulandı). Kendi projenizde test: yönetici e-postasıyla giriş yapıp Yönetici Paneli → Borsa → "+10%" → birkaç saniye içinde ikinci bir oyuncuda hisselerin +%10 hareket ettiğini görün.
+3. **`online_clan_supports`** + **`clan_support(p_to uuid)`** — online klan üyelerine günlük destek: hedefe **+500** katkı, destekleyene **+100** katkı, klana **+5 XP** (günde bir kez, aynı klan, kendine destek yok → `self`, `not_in_clan`, `not_member`, `already_supported`). Klan ekranının altındaki "Online Klan" bölümü ve Online Klanlar ekranındaki üye listesi bu RPC'yi kullanır.
+4. **`chat_messages.kind`** kısıtı `call`, `call_accept`, `call_decline`, `call_end` değerleriyle genişletilir (gövde = arama kimliği, 4–40 karakter, `audio_path=''`, `duration_ms=0`). Sesli arama sinyalleri DM kanalına bu küçük satırlar olarak yazılır; RLS ve arkadaşlık doğrulaması değişmez.
+
+**Sesli arama (Realtime Broadcast):** Ses, Supabase **Realtime** WebSocket kanalı `realtime:call_<id>` üzerinden `broadcast` (public kanal, publishable anahtar) ile akar: istemci `wss://<proje>/realtime/v1/websocket?apikey=<publishable>&vsn=1.0.0` adresine bağlanır, `phx_join` → `{config:{broadcast:{ack:false, self:false}, presence:{key:""}, private:false}}`, ardından `{topic, event:"broadcast", payload:{type:"broadcast", event:"audio", payload:{from, seq, rate, data(base64 PCM16 mono)}}}` gönderir. **Ek Supabase ayarı gerekmez** (Realtime varsayılan açıktır; tablo replikasyonu kullanılmaz). Ses sunucuda saklanmaz; iki taraf arasında doğrudan akar. Kanal adı her aramada rastgele kimliktir (`c` + 12 hex); yalnız arama sinyalini alan karşı taraf aynı kanala katılır. Sınırlar: 1:1, tek arama, 40 sn zil, 30 dk üst sınır, mikrofon yoksa dinleme.
+
+**Doğrulama:** `%TEMP%\ceo_v14_live.ps1` (anonim misafirler; 18/18): yönetici RPC'leri `admin_only`, `game_config`/`market_shocks` okuma 200, doğrudan insert reddi, `clan_support` (+500 katkı, XP, günde bir, kendine/üye olmayana ret). Ayrıca geçici Godot WebSocket sondası: `realtime:call_<id>` kanalına katılım ve karşı tarafın gönderdiği ses parçasının istemcide alınması (**PASS**). Ağsız birim testi: `tests/v14_test.tscn` (163 kontrol).
+
+**Temizlik:** testlerden sonra `is_anonymous = true` kullanıcılar ve `eco.%@example.com` e-postalı hesaplar ile onlara ait satırlar (`online_clan_supports`, `online_clan_members/ledger`, `chat_messages`, `chat_profiles`, `world_messages`, `leaderboard`, `players`, `events`, `online_profiles/accounts/…`) silinir; bölgesel kanallar (6) ve etkinlik tohumu (40) korunur.
+
+---
+
 ## Sohbet (v0.9.8) — Discord tarzı sohbet, arkadaşlık, DM ve sesli mesaj
 
 Bu projede **kurulu ve test edilmiş** sohbet şeması. Başka bir Supabase projesine taşırken SQL Editor'de tek tek çalıştır (RLS politikaları `authenticated` rolüne kapıyı açar; `anon` / publishable key tek başına sohbeti okuyamaz).
