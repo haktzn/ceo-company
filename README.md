@@ -5,8 +5,8 @@
 
 Godot **4.8** · **Windows + Linux** (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu / Açık / Yüksek Kontrast)
 
-[![İndir — Windows](https://img.shields.io/badge/İndir-v1.4.0_Windows-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
-[![İndir — Linux](https://img.shields.io/badge/İndir-v1.4.0_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Windows](https://img.shields.io/badge/İndir-v1.4.1_Windows-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Linux](https://img.shields.io/badge/İndir-v1.4.1_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
 [![Bağış](https://img.shields.io/badge/%E2%98%95_Bize_bir_kahve_%C4%B1smarla-fbbf24?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ceocompany)
 
 ![Ana ekran](docs/screens/01_start.png)
@@ -17,7 +17,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### 🪟 Windows 10/11 (64-bit)
 
-1. `CEOCompany_Windows_v1.4.0.zip` dosyasını indir ve bir klasöre çıkar.
+1. `CEOCompany_Windows_v1.4.1.zip` dosyasını indir ve bir klasöre çıkar.
 2. `CEOCompany.exe` dosyasına çift tıkla. Kurulum gerekmez. (`CEOCompany.pck` dosyası exe ile aynı klasörde kalmalı.)
 3. İlk açılışta Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir (exe henüz dijital imzalı değil): **More info → Run anyway**.
 
@@ -25,7 +25,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### 🐧 Linux (x86_64)
 
-1. `CEOCompany_Linux_v1.4.0.zip` dosyasını indir ve bir klasöre çıkar.
+1. `CEOCompany_Linux_v1.4.1.zip` dosyasını indir ve bir klasöre çıkar.
 2. Terminalde o klasöre gir ve çalıştırma iznini ver:
    ```bash
    chmod +x CEOCompany.x86_64
@@ -38,7 +38,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### Dosya bütünlüğü
 
-- `SHA256SUMS_v1.4.0.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v1.4.0.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v1.4.0.zip`.
+- `SHA256SUMS_v1.4.1.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v1.4.1.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v1.4.1.zip`.
 - `CEOCompany.pck` Windows ve Linux paketlerinde birebir aynıdır (aynı derleme).
 
 ### Kontroller
@@ -111,7 +111,8 @@ Tüm sürümler ve ayrıntılı değişiklik notları: [**Releases**](https://gi
 
 | Sürüm | Özet |
 |---|---|
-| **v1.4.0** | **Topluluk & Düzeltmeler:** ses önizleme düzeltmesi, borsa grafiği 6 saat/24 saat/1 gün + 3/6/12 ay, kaydırma hafızası (başa fırlama yok), misafir Online Liderlik'te, hapishanede zaman akar + geri bildirim + mahkûmiyet dökümü, yönetici borsa/kumarhane değişiklikleri tüm oyunculara, sesli arama, online klan üyeleri + günlük destek, yönetici panelinde tüm oyuncular + olaylar |
+| **v1.4.1** | **Düzeltme:** sol menü kaydırması tıklamalarda korunuyor (başa fırlama yok) |
+| v1.4.0 | **Topluluk & Düzeltmeler:** ses önizleme düzeltmesi, borsa grafiği 6 saat/24 saat/1 gün + 3/6/12 ay, kaydırma hafızası (başa fırlama yok), misafir Online Liderlik'te, hapishanede zaman akar + geri bildirim + mahkûmiyet dökümü, yönetici borsa/kumarhane değişiklikleri tüm oyunculara, sesli arama, online klan üyeleri + günlük destek, yönetici panelinde tüm oyuncular + olaylar |
 | v1.3.0 | **Misafir Hesap ve Tam Online Erişim:** internete bağlı misafir otomatik anonim oturumla online dünyanın tamamına erişir (global liderlik, profiller, sohbet/arkadaşlık/DM, kanallar, klanlar, etkinlikler, pazar yeri); benzersiz geçici kimlik `Misafir ETİKET`; "Hesabı kaydet" ile misafir → kalıcı hesap (aynı kimlik, online veriler + cihazdaki şirket kayıtları korunur) |
 | v1.2.0 | **Online Ekosistem (ÇOK OYUNCULU):** Pazar Yeri (ürün/hisse ilanları, teklif, emanet, %5 komisyon, yıldız), Ortak Şirketler (hisse devri, roller, hisse ağırlıklı oylamalar, yatırım + karşı teklif), Online Klanlar (kasa, ortak hedefler, sıralama), Online Etkinlikler, Kanallar (bölgesel/grup/klan/şirket; engelle/şikâyet), Online Sosyal, 7×4 Liderlik Tabloları, Profil + günlük 50.000 $ online cüzdan yatırımı; sunucu tarafı doğrulama |
 | v1.1.0 | **İmparatorluk Güncellemesi:** Medya İmparatorluğu, ekip derinliği, yönetim kurulu oylamaları, M&A, yaşayan dünya ekonomisi, sosyal medya kriz yönetimi, içerik ekibi |
@@ -155,7 +156,7 @@ Bu depo yalnızca **belgeler, sürüm notları, ekran görüntüleri ve indirme 
 
 **Godot kurmam gerekiyor mu?** Hayır. Godot yalnızca geliştirme içindir; motor Windows'ta `CEOCompany.exe`, Linux'ta `CEOCompany.x86_64` dosyasının içine gömülüdür. Sadece zip'i çıkar ve oyunu başlat.
 
-**Linux'ta nasıl çalıştırırım?** `CEOCompany_Linux_v1.4.0.zip` dosyasını çıkar, `chmod +x CEOCompany.x86_64` ile izin ver ve `./CEOCompany.x86_64` (ya da `sh run.sh`) komutunu çalıştır. `CEOCompany.pck` aynı klasörde kalmalı.
+**Linux'ta nasıl çalıştırırım?** `CEOCompany_Linux_v1.4.1.zip` dosyasını çıkar, `chmod +x CEOCompany.x86_64` ile izin ver ve `./CEOCompany.x86_64` (ya da `sh run.sh`) komutunu çalıştır. `CEOCompany.pck` aynı klasörde kalmalı.
 
 **Linux'ta güncellemeler nasıl gelir?** Oyun içi otomatik güncelleyici şu an yalnızca Windows'ta etkindir. Linux'ta yeni sürüm bu sayfadaki yeni Linux zip'idir: indir, aynı klasöre çıkar, kayıtlar korunur. Her sürüm iki platform için birlikte yayımlanır.
 
