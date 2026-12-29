@@ -100,6 +100,81 @@ grant usage, select on all sequences in schema public to anon, authenticated;
 
 ---
 
+## Online Ekosistem (v1.2.0) — çok oyunculu ekonomi, pazar yeri, ortak şirketler, klanlar, etkinlikler, kanallar
+
+Tam şema tek dosyadır: [`docs/ONLINE_ECOSYSTEM_v1.2.sql`](ONLINE_ECOSYSTEM_v1.2.sql). Bu projede **SQL Editor'de çalıştırıldı** ve `online_ecosystem_ok` döndü. Başka bir Supabase projesine taşırken dosyayı olduğu gibi çalıştır (idempotent: `create table if not exists`, `create or replace function`, `drop policy if exists`).
+
+**Tasarım kararları**
+
+- **Sunucu tarafı otorite:** Para, hisse, ürün, kasa ve ödül hareketlerinin tamamı `SECURITY DEFINER` RPC'lerde `FOR UPDATE` kilidiyle yapılır; istemci (`scripts/core/online.gd`, autoload **`Online`**) yalnızca istek yollar. Tablolara doğrudan yazma yoktur (RLS: yalnızca `select`; güvenli doğrudan yazmalar: kanal mesajı, online gönderi, beğeni, yorum, takip — hepsi `auth.uid()` sahiplik denetimli).
+- **Çevrimdışı kayıt sunucuya yüklenmez.** Online ekonominin kendi cüzdanı vardır (`online_accounts.cash`, başlangıç 50.000 $). Tek köprü **`onl_deposit`**: günlük en fazla **50.000 $**, tek seferde 100–50.000 $, yatırım geri çekilemez. Ürün envanteri (`online_inventory`) yalnızca online mağazadan (`onl_buy_item`) ve pazar yerinden gelir; `onl_grant_item` 1–5 adet ve toplam 50 ürün sınırıyla test/ödül amaçlıdır.
+- **RPC'ler:** `onl_sync_profile`, `onl_deposit`, `onl_grant_item`, `onl_buy_item`, `mkt_create_listing`, `mkt_buy`, `mkt_cancel_listing`, `mkt_offer`, `mkt_offer_respond`, `mkt_rate`, `co_create`, `co_transfer_shares`, `co_set_role`, `co_propose`, `co_vote`, `co_invest_offer_create`, `co_invest_accept`, `co_invest_counter`, `co_invest_counter_respond`, `co_invest_respond`, `clan_create`, `clan_join`, `clan_leave`, `clan_transfer_leader`, `clan_deposit`, `clan_withdraw`, `clan_goal_create`, `clan_goal_contribute`, `ev_join`, `ev_claim`, `chan_create_group`, `chan_join_group`, `chan_leave`, `onl_block`, `onl_unblock`, `onl_report`, `onl_leaderboard`, `clan_leaderboard` (+ iç yardımcılar `_mkt_settle`, `_co_finalize`, `_co_do_invest`, `world_can_read` — istemciye kapalı).
+- **Marketplace:** ürün (`item`) ve hisse (`shares`) ilanları; satışta varlık emanete (escrow) alınır, alıcı `mkt_buy` ile öder, satıcıya **%5 komisyon** kesilerek ödenir. Teklif (ilan başına 4 bekleyen), kabul/red, işlem sonrası 1–5 yıldız (`seller_stars` / `buyer_stars`). Açık ilan sınırı 12.
+- **Ortak şirketler:** 1.000.000 hisse, kuruluş 10.000–5.000.000 $ (kişi başı en fazla 5 şirket). Roller: `ceo/cfo/coo/board/partner/manager`. Oylamalar **hisse ağırlıklı**: > %50 evet → geçer; ≥ %50 hayır → red; süre (48 sa) dolunca evet > hayır ise geçer. Öneriler: `expand` (+%30 gelir), `hire` (+%15 gelir), `dividend` (ortaklara pay), `buyback` (fiyat +%8), `bonus` (kasanın ≤ %10'u, CEO kendi primine oy veremez). Yatırım: hisse karşılığı teklif (%1–49) → yatırımcı kabul eder ya da karşı teklif verir → sahip kabul/red eder; kabulde yeni hisse ihraç edilir (seyreltme).
+- **Online klanlar:** benzersiz ad + 2–4 harfli etiket, seviye 1–10, kasa, 50 üye sınırı, roller `leader/officer/member`. Hedefler (`wealth/invest/social/trade`, 1.000–10.000.000 $, en fazla 3 aktif): üyeler katkı verir, hedef tamamlanınca kasa + %15 ödül kazanır. Kasa bağışı online cüzdandan; çekim yalnızca lider (klandan ayrılırken tek üye kaldıysa klan silinir).
+- **Online etkinlikler:** 8 tür (`summit`, `techfair`, `ma_week`, `trade_fair`, `media_fest`, `fan_meet`, `clan_cup`, `econ_race`). Katılım penceresi: başlangıçtan **1 saat önce** ile bitiş arası (`ev_join`). Ödül: bitişten sonra **24 saate kadar**, etkinlik başına bir kez: `ödül = min(reward, 5000) × (0.5 + puan/200)`, puan 0–100 (istemci son 24 saatteki online hareketlilikten hesaplar: ticaret, şirket defteri, paylaşım, klan katkısı, şöhret).
+- **Kanallar:** `world_channels` (`region` herkese açık; `clan`, `company`, `group` üyelikle okunur — `world_can_read`), `world_messages` RLS ile okunur/yazılır (gönderen `auth.uid()`). 6 bölgesel kanal: `region:tr/eu/na/as/me/sa`. Grup: en fazla 5 grup kurabilirsin, en fazla 30 kanala üye olabilirsin. İstemci **3 saniyede bir** yalnızca son mesaj id'sinden yenisini çeker (polling); Realtime yoktur. **Canlı sesli odalar bu sürümde yoktur** — sesli iletişim Sohbet sekmesindeki sesli mesajlardır (WebRTC + TURN altyapısı gerekir).
+- **Moderasyon:** `user_blocks` (engelle / kaldır; engellenen oyuncunun kanal mesajları istemcide gizlenir), `content_reports` (mesaj/profil/gönderi/ilan/şirket; saatte en fazla 20). Şikâyetler yalnızca yönetici tarafından okunur.
+- **Online sosyal:** `online_posts` (Instory/ViewTube/TikWave başlığı), `online_post_likes`, `online_post_comments`, `online_follows` — doğrudan tabloya yazılır, RLS `auth.uid()` dışına yazmayı reddeder.
+- **Liderlik:** `onl_leaderboard(kategori, dönem)` → 7 kategori (`wealth`, `company`, `revenue`, `fame`, `followers`, `media`, `investor`) × 4 dönem (`daily`, `weekly`, `monthly`, `all`). Günlük/haftalık/aylık sıralama `online_stats` günlük anlık görüntüsüne göre değişimi (`delta`) sıralar (`investor` = online nakit). Ayrıca `clan_leaderboard()`.
+- **Profil:** `online_profiles` — `handle` = uuid'nin ilk 6 hex'i (büyük harf; sohbet etiketiyle aynı). Gizlilik: `show_company`, `show_wealth`, `show_online`. `onl_sync_profile` oyunda 60 saniyede bir + her açılışta çağrılır, `online_stats` günlük satırını yazar.
+
+**Etkinlik tohumu (40 etkinlik / 10 gün):** şema dosyası 10 gün boyunca her gün 4 etkinlik (00:00, 06:00, 12:00, 18:00 UTC; 5 saat) oluşturur. Tohum tarihten 10 gün sonra biter; yeni etkinlik üretmek için SQL Editor'de (idempotent):
+
+```sql
+insert into public.online_events(kind, title, description, starts_at, ends_at, reward)
+select (array['summit','techfair','ma_week','trade_fair','media_fest','fan_meet','clan_cup','econ_race'])[1 + ((g * 4 + k) % 8)],
+       (array['summit','techfair','ma_week','trade_fair','media_fest','fan_meet','clan_cup','econ_race'])[1 + ((g * 4 + k) % 8)],
+       '', (current_date + g)::timestamptz + (k * 6) * interval '1 hour',
+       (current_date + g)::timestamptz + (k * 6 + 5) * interval '1 hour', 1000
+from generate_series(0, 9) g, generate_series(0, 3) k
+where not exists (select 1 from public.online_events e where e.starts_at = (current_date + g)::timestamptz + (k * 6) * interval '1 hour');
+```
+
+**Canlı duman testi (geliştirici):** `docs/ONLINE_ECOSYSTEM_v1.2.sql` uygulandıktan sonra iki geçici `eco.test.*@example.com` hesabıyla RPC/RLS akışı (61 kontrol: yatırım sınırı, online mağaza, escrow + komisyon, teklif, şirket/oylama/yatırım, klan kasası/hedef, etkinlik, kanal RLS, engelleme/şikâyet, sosyal RLS, liderlik) çalıştırıldı — **61/61 OK**. Ağsız birim testi: `tests/v12_test.tscn` (182 kontrol; `Online._test_bypass = true` + `_handle` ile sunucu yanıtları simüle edilir).
+
+**Test verisi temizliği:** canlı testlerden sonra geçici hesaplar (`eco.test.*@example.com`) ve onlara ait satırlar silinmelidir:
+
+```sql
+do $$
+declare v_uids uuid[];
+begin
+  select coalesce(array_agg(id), '{}') into v_uids from auth.users where email like 'eco.%@example.com';
+  delete from public.world_messages where sender_id = any(v_uids);
+  delete from public.world_channel_members where user_id = any(v_uids);
+  delete from public.market_offers where buyer_id = any(v_uids);
+  delete from public.market_listings where seller_id = any(v_uids);
+  delete from public.market_trades where seller_id = any(v_uids) or buyer_id = any(v_uids);
+  delete from public.company_votes where user_id = any(v_uids);
+  delete from public.company_proposals where proposer_id = any(v_uids);
+  delete from public.company_invest_offers where owner_id = any(v_uids) or investor_id = any(v_uids);
+  delete from public.company_ledger where user_id = any(v_uids);
+  delete from public.online_companies where ceo_id = any(v_uids);
+  delete from public.online_shareholders where user_id = any(v_uids);
+  delete from public.online_clans where owner_id = any(v_uids);
+  delete from public.online_clan_members where user_id = any(v_uids);
+  delete from public.online_clan_ledger where user_id = any(v_uids);
+  delete from public.online_event_entries where user_id = any(v_uids);
+  delete from public.online_posts where author_id = any(v_uids);
+  delete from public.online_follows where follower = any(v_uids) or followee = any(v_uids);
+  delete from public.online_post_likes where user_id = any(v_uids);
+  delete from public.online_post_comments where author_id = any(v_uids);
+  delete from public.user_blocks where blocker = any(v_uids) or blocked = any(v_uids);
+  delete from public.content_reports where reporter = any(v_uids);
+  delete from public.world_channels where owner_id = any(v_uids) and kind = 'group';
+  delete from public.online_inventory where user_id = any(v_uids);
+  delete from public.online_stats where user_id = any(v_uids);
+  delete from public.online_accounts where user_id = any(v_uids);
+  delete from public.online_profiles where user_id = any(v_uids);
+  delete from auth.users where id = any(v_uids);
+  delete from public.world_channels c
+   where (c.kind = 'company' and not exists (select 1 from public.online_companies co where 'company:' || co.id = c.id))
+      or (c.kind = 'clan' and not exists (select 1 from public.online_clans cl where 'clan:' || cl.id = c.id));
+end $$;
+```
+
+---
+
 ## Sohbet (v0.9.8) — Discord tarzı sohbet, arkadaşlık, DM ve sesli mesaj
 
 Bu projede **kurulu ve test edilmiş** sohbet şeması. Başka bir Supabase projesine taşırken SQL Editor'de tek tek çalıştır (RLS politikaları `authenticated` rolüne kapıyı açar; `anon` / publishable key tek başına sohbeti okuyamaz).

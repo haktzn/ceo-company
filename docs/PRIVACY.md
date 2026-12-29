@@ -1,6 +1,6 @@
 # CEO Company — Gizlilik ve Güvenlik / Privacy & Security
 
-Son güncelleme: v1.0.0 (29.12.2026) · Sorumlu: haktzn
+Son güncelleme: v1.2.0 (29.12.2026) · Sorumlu: haktzn
 
 Bu belge, CEO Company'nin hangi verileri topladığını, nerede sakladığını, kimlerle paylaştığını ve neyi **asla** yapmadığını açıkça anlatır.
 
@@ -51,6 +51,15 @@ Supabase (AB'de barındırılan yönetilen veritabanı) yalnızca **giriş yapt�
 | Direkt mesajlar | Bir arkadaşına DM yazdığında | Gönderen ve alan kimliği, mesaj metni veya sesli mesaj, zaman. Yalnızca gönderen ve alan erişebilir (Supabase Row Level Security). |
 | Arkadaşlık kayıtları | İstek gönderdiğinde / kabul ettiğinde | İki hesabın kimliği, isteği gönderen, durum (bekliyor/kabul/red). Yalnızca iki taraf görür. |
 | Sesli mesaj dosyası | Ses Kaydet'i kullanıp gönderdiğinde | 16-bit WAV kayıt (mono, ~22 kHz'e indirilmiş), Supabase Storage'daki `chat_voice` klasöründe senin kimliğine ait klasörde; bağlantıyı bilen oynatabilir (tahmin edilemeyen rastgele dosya adı). Mikrofon kaydı cihazından ayrılmaz; yalnızca gönder'e bastığında yüklenir. |
+| **Online Ekosistem (v1.2.0) — online profil** | Online Dünya açıkken açılışta, sonra 60 saniyede bir ve Profili Kaydet'te | Oyuncu etiketi (`#XXXXXX`), görünen ad, seçtiğin renk, ülke kodu, biyografi (≤120 karakter), şirket adı/değeri, toplam servet, şöhret, takipçi, medya gücü, gelir, başarım sayısı, klan etiketi ve **gizlilik anahtarların** (şirket / servet / çevrimiçi durum görünsün mü). Girişli tüm oyuncular okur; gizlilik anahtarları kapalıysa ilgili alanlar profil kartında ve listelerde boş gösterilir (sıralamalar yine seni içerir). Ayrıca günlük servet anlık görüntüsü (`online_stats`) dönemsel sıralamaların değişimini hesaplamak için tutulur. |
+| Online cüzdan ve envanter | Online mağaza, para yatırma, pazar yeri işlemleri | Sunucu tarafı online bakiye (`online_accounts.cash`, günlük yatırım toplamı) ve online ürün envanteri (`online_inventory`). **Yalnızca sen okuyabilirsin** (RLS). Çevrimdışı kayıt dosyan (`saves/`) sunucuya yüklenmez; tek köprü günlük en fazla 50.000 $ yatırımdır. |
+| Pazar yeri ilanları, teklifler, işlemler | İlan açtığında, teklif verdiğinde/yanıtladığında, satın aldığında, puanladığında | İlan başlığı, açıklama, fiyat, ürün/hisse bilgisi, satıcı/alıcı kimliği, komisyon, 1–5 yıldız puanın, zaman. Girişli oyuncular ilanları ve işlem kayıtlarını görür (kimlikler oyuncu etiketiyle gösterilir). |
+| Ortak şirketler, ortaklar, oylamalar, yatırımlar | Şirket kurduğunda, hisse devrettiğinde, öneri açtığında, oy verdiğinde, yatırım teklifi verdiğinde/yanıtladığında | Şirket adı, sektör, kasa, gelir, hisse fiyatı, ortakların kimliği/hisse adedi/rolü (CEO, CFO…), öneriler ve oy tercihleri (hisse adediyle), şirket defteri, yatırım teklifleri ve karşı teklifler. Girişli oyuncular okur; değişiklikler yalnızca sunucu fonksiyonlarıyla yapılır. |
+| Online klanlar | Klan kurduğunda/katıldığında, bağış/hedef katkısı, liderlik devri | Klan adı, etiketi, açıklaması, rengi, seviyesi, kasası, üye listesi (görünen ad, rol, katkı), hedefler ve ilerleme. Girişli oyuncular okur. |
+| Kanal mesajları | Bölgesel / grup / klan / şirket kanalına yazdığında | Gönderen kimliği, o anda görünen adın ve rengin, mesaj metni (≤500 karakter), zaman. Kanal kuralları gereği yalnızca o kanala erişebilen oyuncular okur (`world_can_read`: bölgesel kanallar herkese açık; grup/klan/şirket kanalları yalnızca üyelere). Kendi mesajını silebilirsin. |
+| Online sosyal gönderileri | Online akışta paylaştığında, beğendiğinde, yorum yazdığında, takip ettiğinde | Gönderi başlığı/açıklaması, platform (Instory/ViewTube/TikWave), beğeni ve yorumlar, takip ilişkisi. Girişli oyuncular okur; yalnızca kendi adına yazabilirsin (RLS `auth.uid()`). |
+| Engelleme ve şikâyet | Bir oyuncuyu engellediğinde / içerik şikâyet ettiğinde | Engellediğin oyuncunun kimliği (**yalnızca sen** görürsün; engellenen kişiye bildirilmez, mesajları sana gizlenir), şikâyet türü/hedefi/nedeni ve zaman (**yalnızca yönetici** okur; saatte en fazla 20). |
+| Online etkinlik katılımı | Etkinliğe katıldığında / ödül aldığında | Etkinlik kimliği, puanın (0–100), ödül tutarı, alınıp alınmadığı, zaman. |
 
 **Sohbet gizliliği:** Genel Sohbet herkese açıktır; oraya kişisel bilgi yazma. Direkt mesajlar ve arkadaşlık istekleri yalnızca ilgili iki hesap tarafından okunabilir; sunucu kuralları (RLS) başka bir hesabın bu mesajları okumasını, silmesini veya başkası adına yazmasını engeller. Misafir ve yerel hesaplar sohbeti kullanamaz.
 
@@ -75,11 +84,12 @@ Giriş yaparken Google/Discord OAuth akışı kullanılır: kimlik bilgilerin do
 - **Güncellemeler:** Yalnızca resmi kaynaktan indirilir, SHA-256 ile doğrulanır; doğrulanmayan paket çalıştırılmaz. Güncelleme öncesi ilerlemen otomatik kaydedilir.
 - **Yönetici erişimi:** Yönetici paneli yalnızca yetkili hesapla veya PIN ile açılır; PIN varsayılan olarak kapalıdır ve değiştirilebilir.
 - **Yetki minimalliği:** Oyun yönetici olarak çalışmaya ihtiyaç duymaz, Windows kayıt defterine veya sistem klasörlerine yazmaz; tüm verisi kullanıcının `%APPDATA%` klasöründedir.
+- **Online Ekosistem (v1.2.0):** Tüm para, hisse, ürün, kasa ve ödül hareketleri sunucudaki `SECURITY DEFINER` fonksiyonlarda satır kilidiyle (`FOR UPDATE`) yapılır; istemci bakiyeye doğrudan yazamaz (tablolarda yalnızca `select` politikası vardır). Doğrudan yazılabilen tek şeyler kendi adına kanal mesajı, online gönderi, beğeni, yorum ve takiptir; Row Level Security `auth.uid()` dışına yazmayı reddeder (ör. başka oyuncu adına gönderi açılamaz). Engelleme listesi yalnızca engelleyene, şikâyetler yalnızca yöneticiye görünür. Kanal okuma yetkisi `world_can_read` ile üyelik/özel kanal ayrımına göre denetlenir.
 - **Sohbet:** Mesajlar ve arkadaşlıklar Supabase Row Level Security ile korunur: kullanıcı yalnızca `auth.uid()` = kendi kimliğiyle yazabilir; DM satırları yalnızca gönderen/alıcı tarafından okunur ve DM yalnızca kanal adı iki tarafın kimliğiyle birebir eşleşiyorsa ve taraflar arkadaşsa eklenebilir. Ses dosyaları yalnızca kullanıcının kendi kimlik klasörüne yüklenebilir. Mesajlar gönderen tarafından (veya yönetici tarafından) silinebilir.
 
 ## 6. Hakların
 
-- Hesapla ilişkili bulut verilerinin (skor, geri bildirim, güvenlik kayıtları, sohbet profili, mesajlar, arkadaşlıklar, sesli mesaj dosyaları) silinmesini isteyebilirsin: oyun içi **Geri Bildirim** ekranından "verilerimin silinmesini istiyorum" yazman yeterli.
+- Hesapla ilişkili bulut verilerinin (skor, geri bildirim, güvenlik kayıtları, sohbet profili, mesajlar, arkadaşlıklar, sesli mesaj dosyaları, **online profil, online cüzdan/envanter, pazar yeri ilan ve işlemleri, ortak şirket kayıtları, online klan üyeliği, kanal mesajları, online gönderi/beğeni/yorum/takip, engelleme ve şikâyet kayıtları**) silinmesini isteyebilirsin: oyun içi **Geri Bildirim** ekranından "verilerimin silinmesini istiyorum" yazman yeterli.
 - Sohbette kendi mesajlarını silebilirsin (sunucu tarafında gönderen silme yetkisi vardır); genel sohbette uygunsuz bir mesaj görürsen Geri Bildirim ekranından bildir.
 - İnternet bağlantın yokken de oyunun tamamına (çok oyunculu özellikler hariç) erişebilirsin.
 

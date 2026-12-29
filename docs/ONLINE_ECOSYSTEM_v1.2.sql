@@ -549,6 +549,33 @@ begin
 end $$;
 grant execute on function public.onl_grant_item(text, integer) to authenticated;
 
+-- ---- Online magaza: urun satin al (online cuzdan -> envanter; sabit fiyat, 1-10 adet, envanter 50 siniri)
+create or replace function public.onl_buy_item(p_item_key text, p_qty integer)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v_uid uuid := auth.uid(); v_price numeric; v_total numeric;
+begin
+  if v_uid is null then raise exception 'auth_required'; end if;
+  v_price := case p_item_key
+    when 'coffee_token' then 1200
+    when 'tech_gadget' then 3500
+    when 'realestate_deed' then 9000
+    when 'media_license' then 15000
+    when 'luxury_token' then 25000
+    else null end;
+  if v_price is null then raise exception 'item_invalid'; end if;
+  if p_qty is null or p_qty < 1 or p_qty > 10 then raise exception 'qty_range'; end if;
+  insert into public.online_accounts(user_id) values (v_uid) on conflict (user_id) do nothing;
+  if (select coalesce(sum(qty), 0) from public.online_inventory where user_id = v_uid) + p_qty > 50 then raise exception 'inventory_full'; end if;
+  v_total := v_price * p_qty;
+  update public.online_accounts set cash = cash - v_total where user_id = v_uid and cash >= v_total;
+  if not found then raise exception 'no_cash'; end if;
+  insert into public.online_inventory(user_id, item_key, qty) values (v_uid, p_item_key, p_qty)
+  on conflict (user_id, item_key) do update set qty = online_inventory.qty + excluded.qty;
+  return jsonb_build_object('cash', (select cash from public.online_accounts where user_id = v_uid), 'item_key', p_item_key,
+    'qty', (select qty from public.online_inventory where user_id = v_uid and item_key = p_item_key));
+end $$;
+grant execute on function public.onl_buy_item(text, integer) to authenticated;
+
 -- ---- Marketplace: ilan olustur (varlik escrow'a alinir)
 create or replace function public.mkt_create_listing(p_kind text, p_title text, p_desc text, p_price numeric, p_item_key text, p_qty integer, p_company_id bigint)
 returns jsonb language plpgsql security definer set search_path = public as $$
@@ -1086,7 +1113,7 @@ begin
   update public.online_clan_members set contribution = contribution + v_inc where clan_id = v_g.clan_id and user_id = v_uid;
   if v_g.progress + v_inc >= v_g.target then
     update public.online_clans set treasury = treasury + v_g.reward, xp = xp + round(v_g.target * 0.002, 2), level = least(10, 1 + floor((xp + round(v_g.target * 0.002, 2)) / 5000)::integer) where id = v_g.clan_id;
-    insert into public.online_clan_ledger(clan_id, user_id, kind, amount, note) values (v_g.clan_id, v_uid, 'goal', v_g.target, p_kind);
+    insert into public.online_clan_ledger(clan_id, user_id, kind, amount, note) values (v_g.clan_id, v_uid, 'goal', v_g.target, v_g.kind);
   end if;
   return (select to_jsonb(online_clan_goals.*) from public.online_clan_goals where id = p_goal_id);
 end $$;
@@ -1270,10 +1297,10 @@ declare
   t text; d text; s timestamptz; e timestamptz; rw numeric;
 begin
   for g in 0..9 loop
-    for k in 1..2 loop
-      t := kinds[1 + ((g * 2 + k) % array_length(kinds, 1))];
-      s := (current_date + g)::timestamptz + case when k = 1 then interval '10 hours' else interval '18 hours' end;
-      e := s + interval '6 hours';
+    for k in 0..3 loop
+      t := kinds[1 + ((g * 4 + k) % array_length(kinds, 1))];
+      s := (current_date + g)::timestamptz + (k * 6) * interval '1 hour';
+      e := s + interval '5 hours';
       rw := case t when 'summit' then 2500 when 'ma_week' then 3000 when 'trade_fair' then 2000 when 'media_fest' then 2200 when 'fan_meet' then 1800 when 'clan_cup' then 2600 when 'econ_race' then 2400 else 2000 end;
       d := 'online_event_desc_' || t;
       if not exists (select 1 from public.online_events ev where ev.kind = t and ev.starts_at = s) then
