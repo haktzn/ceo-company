@@ -29,6 +29,7 @@ Dünya seninle birlikte yaşar: 1.600 şirket, 6.000 milyarder, 300'den fazla hi
 **Giriş / Hesap**
 - Misafir olarak hemen oyna; ya da e-posta + şifre, **Google** veya **Discord** ile giriş yap (online mod için Ayarlar → Online'dan ücretsiz Supabase projeni bağla).
 - Online Liderlik Tablosu: skorunu gönder, dünyadaki oyuncularla yarış.
+- **Medya İmparatorluğu & Yönetim (v1.1.0):** kendi medya markalarını kur, program yayına al, medya ekibi işe al, izleyici kitlesini büyüt, yayın anlaşmaları sat; çalışanların deneyim/sadakat/performansı, yönetim kurulu karakterleri ve oylamalı kararlar, şirket satın alma (M&A) ve entegrasyon; yaşayan dünya (sektör döngüleri, iflaslar, yeni şirketler, döviz, faiz kararları); sosyal medya kriz yönetimi.
 - **Sosyal Medya (v1.0.0):** Instory (fotoğraf & yaşam), ViewTube (video, abone, reklam geliri), TikWave (kısa video, viral şansı), Creator Studio (içerik üretimi adım adım), Fenomen Merkezi (9 seviye), Reklam & Sponsorluk, İş Birlikleri, Gündem.
 - **Kişisel Yaşam (v1.0.0):** CEO maaşınla gayrimenkul, otomobil, seyahat ve etkinlikler; kira geliri, kişisel itibar ve çevre.
 - **Ekonomi & Borsa (v1.0.0):** TÜFE/ÜFE enflasyon panosu, gerçekçi ülke faizleri, 3/6/12 aylık zoomlu grafikler, filtreler, temettü, hisse sabitleme, Kendi Borsamız, Kamu İhaleleri, Haber Ağı, CEO Phone.
@@ -60,6 +61,7 @@ The world lives with you: 1,600 companies, 6,000 billionaires and 300+ stocks mo
 - Boardroom: meeting room, board of directors, CEO inbox, rivals
 - Shady deals: tax evasion, bribery, insider trading, fraud - risk, investigation, trial, prison and limited intervention
 - Goals, 122 random events, milestones, 30 achievements
+- **Media Empire & Management (v1.1.0):** found media brands, launch programmes, hire media staff, grow an audience and sell broadcast deals; employee experience/loyalty/performance, board member characters and voted decisions, M&A with due diligence and integration; a living world (sector cycles, bankruptcies, startups, FX, rate decisions); social media crisis management.
 - **Social Media (v1.0.0):** Instory (photos & lifestyle), ViewTube (videos, subscribers, ad income), TikWave (short videos with a viral chance), Creator Studio (step-by-step content production), Fame Center (9 levels), Ads & Sponsorships, Collabs, Trending.
 - **Personal Life (v1.0.0):** spend your CEO salary on real estate, cars, travel and events; earn rent, personal reputation and a network.
 - **Economy & Markets (v1.0.0):** CPI/PPI inflation board, realistic national rates, 3/6/12-month zoomable charts, filters, dividends, pin stocks, Our Own Exchange, Public Tenders, News Network, CEO Phone.

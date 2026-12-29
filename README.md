@@ -5,8 +5,8 @@
 
 Godot **4.8** · **Windows + Linux** (64-bit) · **Türkçe + English (US)** · 3 tema (Koyu / Açık / Yüksek Kontrast)
 
-[![İndir — Windows](https://img.shields.io/badge/İndir-v1.0.0_Windows-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
-[![İndir — Linux](https://img.shields.io/badge/İndir-v1.0.0_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Windows](https://img.shields.io/badge/İndir-v1.1.0_Windows-3b82f6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Linux](https://img.shields.io/badge/İndir-v1.1.0_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
 [![Bağış](https://img.shields.io/badge/%E2%98%95_Bize_bir_kahve_%C4%B1smarla-fbbf24?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ceocompany)
 
 ![Ana ekran](docs/screens/01_start.png)
@@ -17,7 +17,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### 🪟 Windows 10/11 (64-bit)
 
-1. `CEOCompany_Windows_v1.0.0.zip` dosyasını indir ve bir klasöre çıkar.
+1. `CEOCompany_Windows_v1.1.0.zip` dosyasını indir ve bir klasöre çıkar.
 2. `CEOCompany.exe` dosyasına çift tıkla. Kurulum gerekmez. (`CEOCompany.pck` dosyası exe ile aynı klasörde kalmalı.)
 3. İlk açılışta Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir (exe henüz dijital imzalı değil): **More info → Run anyway**.
 
@@ -25,7 +25,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### 🐧 Linux (x86_64)
 
-1. `CEOCompany_Linux_v1.0.0.zip` dosyasını indir ve bir klasöre çıkar.
+1. `CEOCompany_Linux_v1.1.0.zip` dosyasını indir ve bir klasöre çıkar.
 2. Terminalde o klasöre gir ve çalıştırma iznini ver:
    ```bash
    chmod +x CEOCompany.x86_64
@@ -38,7 +38,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### Dosya bütünlüğü
 
-- `SHA256SUMS_v1.0.0.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v1.0.0.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v1.0.0.zip`.
+- `SHA256SUMS_v1.1.0.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v1.1.0.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v1.1.0.zip`.
 - `CEOCompany.pck` Windows ve Linux paketlerinde birebir aynıdır (aynı derleme).
 
 ### Kontroller
@@ -51,6 +51,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ## Öne Çıkanlar
 
+- **İmparatorluk Güncellemesi (v1.1.0):** **Medya İmparatorluğu** (3 medya markası, 4 program, medya çalışanları, izleyici kitlesi, yayın/reklam anlaşmaları; sosyal medya şöhretiyle karşılıklı sinerji) · **Ekip derinliği** (deneyim, sadakat, memnuniyet, performans, mentorluk, zam) · **Yönetim kurulu karakterleri ve oylamalı öneriler** · **M&A** (borç/gelir/çalışan/pazar payı/marka/sinerji durum tespiti + entegrasyon) · **Yaşayan dünya** (sektör döngüleri, iflaslar, yeni şirketler, USD/TRY–EUR/USD, merkez bankası faiz kararları) · **Sosyal medya kriz yönetimi** (özür / görmezden gel / hukuk) ve **içerik ekibi**. Eski kayıtlar otomatik uyumlanır.
 - **SOCIAL — kendi internet kariyerini kur (v1.0.0):** Sol menüde yeni **SOSYAL** kategorisi: **Instory** (fotoğraf & yaşam), **ViewTube** (video, abone, reklam geliri), **TikWave** (kısa video, viral şansı), **Creator Studio** (platform → konu → ekipman → küçük resim → saat → kalite → başlık → reklam bütçesi → yayınla), **Fenomen Merkezi** (9 seviye: Tanınmayan → Global İkon, 20 rakip fenomenle sıralama), **Reklam & Sponsorluk** (marka teklifleri: peşin + günlük ödeme, kabul/red), **İş Birlikleri**, **Takipçi İstatistikleri** (grafikler) ve **Gündem** (viral içerikler, trendler, marka kampanyaları).
 - **Kişisel Yaşam (v1.0.0):** Şirket parası ayrı, CEO maaşın ayrı: **gayrimenkul** (7 tür, kira geliri + değer artışı), **otomobiller** (5), **seyahatler** (8), **etkinlikler** (8; yeni çevre, itibar, mutluluk, şöhret).
 - **Ekonomi & Enflasyon (v1.0.0):** TÜFE / ÜFE endeksleri, aylık enflasyon, kahve işletmesinin girdi maliyeti ve satış etkisi, 42 ülkenin **gerçekçi politika faizleri** (Türkiye ~%50, ABD ~%4,5, AB ~%2,5, Japonya ~%0,5…).
@@ -107,7 +108,8 @@ Tüm sürümler ve ayrıntılı değişiklik notları: [**Releases**](https://gi
 
 | Sürüm | Özet |
 |---|---|
-| **v1.0.0** | **Yeni Nesil:** SOCIAL (Instory, ViewTube, TikWave, Creator Studio, Fenomen Merkezi, Sponsorluk, İş Birlikleri, Gündem), Kişisel Yaşam (gayrimenkul, otomobil, seyahat, etkinlik), Ekonomi & Enflasyon, Haber Ağı, İhaleler, Kendi Borsamız, CEO Phone, gerçek dünya haritası, 3/6/12 aylık zoomlu grafikler, filtreler, temettü, sabitleme, yeni ana menü + kısayollar, .bak kurtarma |
+| **v1.1.0** | **İmparatorluk Güncellemesi:** Medya İmparatorluğu, ekip derinliği, yönetim kurulu oylamaları, M&A, yaşayan dünya ekonomisi, sosyal medya kriz yönetimi, içerik ekibi |
+| v1.0.0 | **Yeni Nesil:** SOCIAL (Instory, ViewTube, TikWave, Creator Studio, Fenomen Merkezi, Sponsorluk, İş Birlikleri, Gündem), Kişisel Yaşam (gayrimenkul, otomobil, seyahat, etkinlik), Ekonomi & Enflasyon, Haber Ağı, İhaleler, Kendi Borsamız, CEO Phone, gerçek dünya haritası, 3/6/12 aylık zoomlu grafikler, filtreler, temettü, sabitleme, yeni ana menü + kısayollar, .bak kurtarma |
 | v0.9.8 | **Sohbet (Discord tarzı):** Genel Sohbet, arkadaş ekleme (etiket/arama), direkt mesajlar, sesli mesajlar (mikrofonla kayıt + oynatma), çevrimiçi durumu ve okunmamış rozetleri |
 | v0.9.7 | Kumarhane Pro (animasyonlu Slot 777 20 çizgi, gerçek Avrupa ruleti, Blackjack, Plinko, Şans Çarkı, Yazı Tura + ses) ve Linux sürümü (Windows + Linux birlikte) |
 | v0.9.6 | 24 oyunluk **Kumarhane** (yönetici oranları ayarlayabilir), **Klan** sistemi (destekleşme + gelir primi), **+100 rastgele olay** (122 toplam), 30 **Başarım**, günlük giriş ödülü, Sıcak Fırsatlar, Akıllı Otomasyon |
@@ -144,7 +146,7 @@ Bu depo yalnızca **belgeler, sürüm notları, ekran görüntüleri ve indirme 
 
 **Godot kurmam gerekiyor mu?** Hayır. Godot yalnızca geliştirme içindir; motor Windows'ta `CEOCompany.exe`, Linux'ta `CEOCompany.x86_64` dosyasının içine gömülüdür. Sadece zip'i çıkar ve oyunu başlat.
 
-**Linux'ta nasıl çalıştırırım?** `CEOCompany_Linux_v1.0.0.zip` dosyasını çıkar, `chmod +x CEOCompany.x86_64` ile izin ver ve `./CEOCompany.x86_64` (ya da `sh run.sh`) komutunu çalıştır. `CEOCompany.pck` aynı klasörde kalmalı.
+**Linux'ta nasıl çalıştırırım?** `CEOCompany_Linux_v1.1.0.zip` dosyasını çıkar, `chmod +x CEOCompany.x86_64` ile izin ver ve `./CEOCompany.x86_64` (ya da `sh run.sh`) komutunu çalıştır. `CEOCompany.pck` aynı klasörde kalmalı.
 
 **Linux'ta güncellemeler nasıl gelir?** Oyun içi otomatik güncelleyici şu an yalnızca Windows'ta etkindir. Linux'ta yeni sürüm bu sayfadaki yeni Linux zip'idir: indir, aynı klasöre çıkar, kayıtlar korunur. Her sürüm iki platform için birlikte yayımlanır.
 
