@@ -1,8 +1,9 @@
 # CEO Company — Online Kurulum Kılavuzu (Supabase)
 
-> **DURUM (v0.9.8) — HER ŞEY KURULU VE ÇALIŞIYOR:**
+> **DURUM (v1.0.0) — HER ŞEY KURULU VE ÇALIŞIYOR:**
 > - **Supabase:** `https://mijkpyqczhnfwcmzyyhq.supabase.co` (publishable key oyunun içinde gömülü).
 >   `leaderboard`, `players`, `events`, `feedback`, `clans` tabloları + RLS kuruldu. E-posta + şifre girişi açık (e-posta onayı kapalı).
+> - **Anonim misafir oturumu (v1.0.0):** Authentication → Sign In / Providers → **Allow anonymous sign-ins** açıldı. `POST /auth/v1/signup` gövdesi `{}` ile anonim oturum döner (uuid + `is_anonymous: true`); oyun bunu `Auth.continue_as_guest()` ile açar. RLS politikaları `authenticated` rolüne yazıldığı için anonim kullanıcılar da (rol `authenticated`dır) sohbet, arkadaşlık, liderlik tablosu ve oyuncu haberlerini kullanabilir. İstersen SQL Editor'de `chat_messages`'a anonim kullanıcı için farklı kural yazabilirsin; varsayılan yeterlidir.
 > - **Sohbet (v0.9.8):** `chat_profiles`, `chat_friends`, `chat_messages` tabloları + RLS ve herkese açık `chat_voice` Storage bucket'ı kuruldu (aşağıdaki "Sohbet" bölümü). Canlı test: 30/30 RLS + 24/24 uçtan uca (arkadaşlık, DM, sesli mesaj yükleme/indirme).
 > - **Google ile giriş:** Google Cloud projesi `ceo-company`, OAuth client `CEO Company Web`
 >   (redirect: `https://mijkpyqczhnfwcmzyyhq.supabase.co/auth/v1/callback`), yayın durumu **In production**.
@@ -252,6 +253,17 @@ create policy "leaderboard_update_all"
 
 Skorlar `id` (hesap kimliği) bazında tekilleştirilir; aynı oyuncu tekrar gönderdiğinde
 en güncel skoru yazılır.
+
+---
+
+## Misafir (anonim) girişi — v1.0.0
+
+Misafir oyuncular internet varken online dünyaya katılır:
+
+1. Supabase → **Authentication → Sign In / Providers → User Signups → Allow anonymous sign-ins** açık olmalı (bu projede açıldı).
+2. Test: `curl -X POST https://<proje>.supabase.co/auth/v1/signup -H "apikey: <publishable>" -H "Content-Type: application/json" -d "{}"` → `access_token` ve `is_anonymous: true` döner.
+3. Oyunda giriş ekranında **Misafir olarak devam et** → anonim oturum açılır; sohbet, liderlik tablosu, oyuncu haberleri çalışır. Misafir kayıtları `saves/guest/` altında kalır; hesap açılırsa yeni hesap klasörü kullanılır.
+4. Rate limit: Authentication → Rate Limits → *Anonymous sign-ins* (varsayılan saatlik 30/IP) — kötüye kullanımda buradan düşürülebilir.
 
 ---
 

@@ -1,6 +1,6 @@
 # CEO Company — Gizlilik ve Güvenlik / Privacy & Security
 
-Son güncelleme: v0.9.8 (29.12.2026) · Sorumlu: haktzn
+Son güncelleme: v1.0.0 (29.12.2026) · Sorumlu: haktzn
 
 Bu belge, CEO Company'nin hangi verileri topladığını, nerede sakladığını, kimlerle paylaştığını ve neyi **asla** yapmadığını açıkça anlatır.
 
@@ -10,6 +10,7 @@ Bu belge, CEO Company'nin hangi verileri topladığını, nerede sakladığını
 - Kayıt dosyaların yalnızca **senin bilgisayarında** durur ve cihaza + hesaba bağlı imzayla şifrelenir.
 - Buluta yalnızca sen giriş yaptıysan ve yalnızca küçük kayıtlar gider (skor, geri bildirim, güvenlik günlüğü). **Kayıt dosyanın tamamı buluta yüklenmez.**
 - Reklam yok, analitik izleme yok, üçüncü taraflara veri satışı yok.
+- **Sosyal medya, kişisel yaşam, gayrimenkul, ihaleler, kendi borsa, enflasyon, telefon ve haber ağı (dünya haberleri) tamamen cihazında çalışır; bu veriler hiçbir sunucuya gönderilmez.** Misafir olarak internet varken oynarsan Supabase'de anonim bir oturum (rastgele kimlik, e-posta yok) açılır; online özellikler bu oturumla çalışır.
 - Oyun kamera, kişiler, konum gibi cihaz izinlerine erişmez. **Mikrofona yalnızca Sohbet'te "Ses Kaydet" düğmesine bastığında** erişir; kayıt sen durdurana kadar (en fazla 12 saniye) sürer ve göndermezsen hiçbir yere yüklenmez.
 
 ## 2. Oyun çalışırken bilgisayarında neler tutulur?
@@ -27,6 +28,7 @@ Konum: `%APPDATA%\Godot\app_userdata\CEO Company\`
 | `telemetry.json` | Güvenlik olay günlüğü (giriş/çıkış, hile denemesi, kayıt kurcalama) | Güvenlik ve yönetici paneli |
 | `feedback.json` | Bu bilgisayardan gönderilen geri bildirimlerin kopyası | Geçmiş listesi |
 | `prefs.cfg` | Dil ve tema tercihi | Ayarların hatırlanması |
+| Kayıt dosyası (`saves/<hesap>/<şirket>.json`) + `.bak` | Şirket + v1.0.0 sosyal medya, kişisel yaşam, gayrimenkul, ihale, borsa, enflasyon ve telefon verileri (şifreli + imzalı); her kayıtta önceki sağlam sürüm `.bak` olarak tutulur | Otomatik/çökme koruması |
 | `chat_read.json` | Sohbet kanallarında son okunan mesaj numaraları (hesap başına) | Okunmamış rozetlerinin hatırlanması |
 | `update\` | İndirilen güncelleme paketi (geçici) | Otomatik güncelleme |
 
@@ -51,6 +53,8 @@ Supabase (AB'de barındırılan yönetilen veritabanı) yalnızca **giriş yapt�
 | Sesli mesaj dosyası | Ses Kaydet'i kullanıp gönderdiğinde | 16-bit WAV kayıt (mono, ~22 kHz'e indirilmiş), Supabase Storage'daki `chat_voice` klasöründe senin kimliğine ait klasörde; bağlantıyı bilen oynatabilir (tahmin edilemeyen rastgele dosya adı). Mikrofon kaydı cihazından ayrılmaz; yalnızca gönder'e bastığında yüklenir. |
 
 **Sohbet gizliliği:** Genel Sohbet herkese açıktır; oraya kişisel bilgi yazma. Direkt mesajlar ve arkadaşlık istekleri yalnızca ilgili iki hesap tarafından okunabilir; sunucu kuralları (RLS) başka bir hesabın bu mesajları okumasını, silmesini veya başkası adına yazmasını engeller. Misafir ve yerel hesaplar sohbeti kullanamaz.
+
+**Misafir + online:** misafir olarak internet varken oynadığında Supabase'de anonim bir oturum açılır (rastgele kullanıcı kimliği, e-posta/şifre yok). Bu oturumla sohbet, liderlik tablosu ve oyuncu haberleri çalışır; anonim kullanıcı da diğer oyuncular tarafından görülebilir. İstemezsen Ayarlar → Online'dan Supabase bağlantısını temizleyip tamamen çevrimdışı oynayabilirsin.
 
 Gönderilmeyenler: kayıt dosyanın tamamı, kayıt dosyalarındaki ayrıntılar, Steam/Google/Discord şifreleri (OAuth ile yalnızca kimlik doğrulama yapılır), rehber, konum, cihaz donanım bilgisi, reklam kimliği.
 
