@@ -175,6 +175,38 @@ end $$;
 
 ---
 
+## Misafir hesapları (v1.3.0) — internete bağlı misafir = online dünyanın tam üyesi
+
+**Kural:** Online/offline ayrımını **internet bağlantısı** belirler; kayıt olup olmamak değil. Misafir oyuncu internete bağlıysa oyun kendiliğinden bir **anonim Supabase oturumu** açar ve misafir, kayıtlı oyuncularla **aynı** online dünyada yer alır. Yalnızca hesap gerektiren işler (ilerlemeyi başka cihaza taşıma, hesap kurtarma, e-posta/şifre ile giriş) kayıtlı hesap ister.
+
+**Sunucu tarafı (şema değişikliği YOK):** Supabase'de anonim kullanıcılar `authenticated` rolündedir ve `auth.uid()` alır; `ONLINE_ECOSYSTEM_v1.2.sql` ve sohbet şemasındaki tüm `to authenticated` politikaları ile `grant execute ... to authenticated` izinleri onlar için de geçerlidir. Misafir bu yüzden:
+
+- global liderlik tablolarını görür (tüm oyuncular + kendi satırı), profilleri/şirketleri okur,
+- sohbette genel kanal, arkadaşlık isteği, DM ve sesli mesaj kullanır (RLS: `sender_id = auth.uid()`),
+- bölgesel/grup/klan/şirket kanallarına katılır ve yazar (`world_can_read`),
+- online klan kurar/katılır, etkinliklere katılıp ödül alır,
+- pazar yerinde ilan açar, teklif verir, satın alır; mağazadan ürün alır, günlük 50.000 $ yatırım yapar,
+- online sosyal gönderi/beğeni/yorum/takip ve engelleme/şikâyet kullanır.
+
+**Supabase ayarları (kontrol listesi):**
+
+1. Authentication → Sign In / Providers → **Allow anonymous sign-ins** açık olmalı (bu projede açık; v1.0.0'dan beri).
+2. Authentication → Rate Limits → *Anonymous sign-ins* (varsayılan saatte 30/IP) — kötüye kullanımı buradan kısabilirsin. İstemci anonim oturum açılamazsa (ağ yok / kapalı / limit) artan bekleme (15→30→60→120 sn) ve 4xx'te 15 dk bekleme ile **sessizce** tekrar dener; oyun çevrimdışı misafir olarak çalışmaya devam eder.
+3. Misafir → kalıcı hesap dönüşümü `PUT /auth/v1/user` (anonim token ile `{email, password, data:{display_name}}`) kullanır. Bu projede ek ayar gerekmedi (e-posta doğrulaması kapalı olduğu için dönüşüm anında tamamlanır). E-posta doğrulaması açıksa dönüşüm sonrası kullanıcı girişte doğrulama isteyebilir.
+4. Google/Discord girişi mevcut anonim hesabı **bağlamaz** (GoTrue v1.13'te `/auth/v1/user/identities/authorize` bu projede 404 döndü; manuel bağlama açılmadı). Bu yüzden dönüşüm yalnızca **e-posta + şifre** ile sunulur; Google/Discord ile giriş yeni bir hesap açar.
+
+**İstemci davranışı (`scripts/core/auth.gd`):**
+
+- Misafir + internet + oturum yok → `_guest_tick()` arka planda `POST /auth/v1/signup {}` gönderir. Giriş ekranı açıkken (`main.gd`: `Auth.guest_auto_connect = false`) otomatik hesap açılmaz; oyuncu "Misafir olarak devam et"e basınca açılır. Oyun içinde/lobide internet gelince otomatik bağlanır.
+- **Benzersiz geçici kimlik:** anonim uuid (Supabase `user.id`) ve ondan türeyen etiket (`#XXXXXX` = uuid ilk 6 hex büyük harf). Görünen ad: **`Misafir <ETİKET>`** (EN: `Guest <TAG>`); sohbet etiketi, online `handle` ve `chat_profiles.tag` aynıdır. Misafir, Profilim → Görünen ad'dan adını değiştirebilir. Misafir kayıt olunca görünen ad e-posta/şifre kaydında verdiği adla değişir.
+- **Cihazdaki ilerleme:** şirket kayıtları `user://saves/guest/` altında CEC1 + cihaz HMAC imzasıyla şifreli saklanır (önceki davranış). `session.json` oturum/token bilgisini kullanıcı profil klasöründe tutar.
+- **Hesabı kaydet (misafir → kalıcı):** Profilim kartı, lobi menüsü ("Hesabı kaydet") veya giriş ekranındaki Kayıt sekmesi. `PUT /auth/v1/user` anonim kullanıcıyı **aynı uuid** ile kalıcı hesaba dönüştürür → online cüzdan, online şirketler, klan, ilanlar, sohbet profili, arkadaşlar, gönderiler aynı hesapla kalır. Ardından `saves/guest/` kayıtları `saves/sb_<uuid>/` klasörüne **yeniden imzalanarak** taşınır (hedef klasörde kayıt varsa dokunulmaz). Bundan sonra aynı e-posta+şifre ile her cihazdan giriş yapılabilir.
+- **Misafirken kayıtlı hesapla giriş:** oturum kayıtlı hesaba geçer; misafir kayıtları `saves/guest/` altında kalır (silinmez).
+
+**Canlı doğrulama (geliştirici):** 2 anonim misafir + 1 kayıtlı hesapla 49 kontrollük PowerShell duman testi çalıştırıldı — **49/49 OK**: iki misafirin birbirini ve kayıtlı oyuncuyu sohbet profillerinde/liderlikte görmesi, arkadaşlık isteği + kabul + DM, global mesajın kayıtlı oyuncu tarafından okunması, başkası adına mesaj yazmanın RLS ile reddi, grup kanalı (üye olmayan okuyamaz), klan kurma/katılma + klan liderlik tablosu, canlı etkinlik katılım/ödül, mağaza + pazar yeri (ilan/teklif/kabul), misafir → kalıcı dönüşüm (cüzdan/envanter/grup korunur; e-posta+şifre ile giriş aynı uuid). Test verileri temizlendi. Ağsız birim testi: `tests/v13_test.tscn` (149 kontrol).
+
+---
+
 ## Sohbet (v0.9.8) — Discord tarzı sohbet, arkadaşlık, DM ve sesli mesaj
 
 Bu projede **kurulu ve test edilmiş** sohbet şeması. Başka bir Supabase projesine taşırken SQL Editor'de tek tek çalıştır (RLS politikaları `authenticated` rolüne kapıyı açar; `anon` / publishable key tek başına sohbeti okuyamaz).
