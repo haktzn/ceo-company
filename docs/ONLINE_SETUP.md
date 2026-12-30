@@ -1,5 +1,7 @@
 # CEO Company — Online Kurulum Kılavuzu (Supabase)
 
+> **v1.5.0 "Arayüz Yenileme" notu:** Bu sürüm yalnızca arayüz/menü/tema katmanını yeniler; **Supabase şeması, RLS politikaları, RPC'ler ve istemci kimlik doğrulama akışı değişmedi.** Yeni SQL çalıştırmanız gerekmez. Giriş ekranındaki Göster/Gizle düğmesi, durum rozeti ve temalar mevcut `Auth` akışını (e-posta+şifre, Google, Discord, misafir, hesap bağlama) kullanır. Online Dünya menüde "Online & Topluluk" kategorisindedir (10 girişli grup korunur).
+
 > **DURUM (v1.0.0) — HER ŞEY KURULU VE ÇALIŞIYOR:**
 > - **Supabase:** `https://mijkpyqczhnfwcmzyyhq.supabase.co` (publishable key oyunun içinde gömülü).
 >   `leaderboard`, `players`, `events`, `feedback`, `clans` tabloları + RLS kuruldu. E-posta + şifre girişi açık (e-posta onayı kapalı).

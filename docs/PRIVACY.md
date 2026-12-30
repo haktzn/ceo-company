@@ -1,6 +1,6 @@
 # CEO Company — Gizlilik ve Güvenlik / Privacy & Security
 
-Son güncelleme: v1.4.0 (29.12.2026) · Sorumlu: haktzn
+Son güncelleme: v1.5.0 (30.12.2026) · Sorumlu: haktzn
 
 Bu belge, CEO Company'nin hangi verileri topladığını, nerede sakladığını, kimlerle paylaştığını ve neyi **asla** yapmadığını açıkça anlatır.
 
@@ -8,6 +8,7 @@ Bu belge, CEO Company'nin hangi verileri topladığını, nerede sakladığını
 
 - Oyun **misafir olarak tamamen çevrimdışı** oynanabilir. Bu durumda hiçbir veri hiçbir sunucuya gönderilmez.
 - Kayıt dosyaların yalnızca **senin bilgisayarında** durur ve cihaza + hesaba bağlı imzayla şifrelenir.
+- **Arayüz tercihleri (v1.5.0):** tema (Karanlık / Aydınlık / Yılbaşı / Yüksek Kontrast), dil, daraltılmış menü, kategori açık/kapalı durumu, hızlı erişim favorileri, bildirim okundu işaretleri ve pencere modu yalnızca cihazındaki `prefs.cfg` dosyasında tutulur; hiçbiri sunucuya gönderilmez ve kayıt dosyasına/oyun verisine yazılmaz. Yılbaşı teması isteğe bağlıdır; seçilmediğinde kar/ışık dekor katmanı hiç oluşturulmaz.
 - Buluta yalnızca sen giriş yaptıysan ve yalnızca küçük kayıtlar gider (skor, geri bildirim, güvenlik günlüğü). **Kayıt dosyanın tamamı buluta yüklenmez.**
 - Reklam yok, analitik izleme yok, üçüncü taraflara veri satışı yok.
 - **Sosyal medya, kişisel yaşam, gayrimenkul, ihaleler, kendi borsa, enflasyon, telefon ve haber ağı (dünya haberleri) tamamen cihazında çalışır; bu veriler hiçbir sunucuya gönderilmez.** Misafir olarak internet varken oynarsan Supabase'de anonim bir oturum (rastgele kimlik, e-posta yok) açılır; online özellikler bu oturumla çalışır.
