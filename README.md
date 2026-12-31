@@ -5,8 +5,8 @@
 
 Godot **4.8** · **Windows + Linux** (64-bit) · **Türkçe + English (US)** · 4 tema (Karanlık / Aydınlık / Yılbaşı / Yüksek Kontrast)
 
-[![İndir — Windows](https://img.shields.io/badge/İndir-v1.5.0_Windows-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
-[![İndir — Linux](https://img.shields.io/badge/İndir-v1.5.0_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Windows](https://img.shields.io/badge/İndir-v1.5.1_Windows-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
+[![İndir — Linux](https://img.shields.io/badge/İndir-v1.5.1_Linux-c790de?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/haktzn/ceo-company/releases/latest)
 [![Bağış](https://img.shields.io/badge/%E2%98%95_Bize_bir_kahve_%C4%B1smarla-fbbf24?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ceocompany)
 
 ![Ana ekran](docs/screens/01_start.png)
@@ -17,7 +17,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### 🪟 Windows 10/11 (64-bit)
 
-1. `CEOCompany_Windows_v1.5.0.zip` dosyasını indir ve bir klasöre çıkar.
+1. `CEOCompany_Windows_v1.5.1.zip` dosyasını indir ve bir klasöre çıkar.
 2. `CEOCompany.exe` dosyasına çift tıkla. Kurulum gerekmez. (`CEOCompany.pck` dosyası exe ile aynı klasörde kalmalı.)
 3. İlk açılışta Windows SmartScreen "bilinmeyen yayıncı" uyarısı gösterebilir (exe henüz dijital imzalı değil): **More info → Run anyway**.
 
@@ -25,7 +25,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### 🐧 Linux (x86_64)
 
-1. `CEOCompany_Linux_v1.5.0.zip` dosyasını indir ve bir klasöre çıkar.
+1. `CEOCompany_Linux_v1.5.1.zip` dosyasını indir ve bir klasöre çıkar.
 2. Terminalde o klasöre gir ve çalıştırma iznini ver:
    ```bash
    chmod +x CEOCompany.x86_64
@@ -38,7 +38,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 
 ### Dosya bütünlüğü
 
-- `SHA256SUMS_v1.5.0.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v1.5.0.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v1.5.0.zip`.
+- `SHA256SUMS_v1.5.1.txt` dosyasındaki özeti kendi dosyanla karşılaştır: Windows'ta `Get-FileHash .\CEOCompany_Windows_v1.5.1.zip -Algorithm SHA256`, Linux'ta `sha256sum CEOCompany_Linux_v1.5.1.zip`.
 - `CEOCompany.pck` Windows ve Linux paketlerinde birebir aynıdır (aynı derleme).
 
 ### Kontroller
@@ -90,6 +90,7 @@ Her sürüm **Windows ve Linux** için birlikte yayımlanır: [**Son sürümü i
 - **Hesaplar:** Misafir olarak hemen oyna; ya da e-posta + şifre, **Google** veya **Discord** ile giriş yap. Online **liderlik tablosu** ve **geri bildirim** ekranı (TR/EN).
 - **Güvenlik:** Kayıt dosyaları cihaza ve hesaba bağlı HMAC imzasıyla şifrelenir; kopyalanan veya değiştirilen kayıtlar açılmaz.
 - **Tam Türkçe + English (US)** arayüz, Karanlık / Aydınlık / Yılbaşı / Yüksek Kontrast temalar, 10 şirket logosu, genel merkez seçimi.
+- **Online bağlantı düzeltmesi (v1.5.1):** Oyunu açtığında oturum belirtecinin süresi dolmuşsa Online Dünya, Pazar Yeri, Klanlar, Liderlik, Online Sosyal ve Sohbet "Online dünyaya bağlanılıyor" ekranında takılı kalıyordu; artık belirteç sessizce yenilenir ve bağlantı kendiliğinden kurulur (401 sonrası otomatik yeniden deneme, aynı anda tek yenileme isteği, oturum tamamen düşmüşse "Giriş gerekli" kapısı). Sunucu/veri değişikliği yok. Ayrıntı: `docs/RELEASE_v1.5.1.md`.
 - **Arayüz & Tasarım Yenileme (v1.5.0):** modern kartlar, derin gölgeler, cam yüzeyler; **Karanlık** (antrasit + neon yeşil), **Aydınlık** (beyaz/açık gri + canlı yeşil) ve isteğe bağlı **Yılbaşı** teması (kırmızı/çam yeşili/altın; kar taneleri, ışıklı süsler, çam ağaçları, hediyeler; fareyi engellemez) + **Yüksek Kontrast**; **katlanabilir sol menü** (Ctrl+B, ikon modunda açıklama balonu, çalışma alanı animasyonla genişler), 7 katlanır kategori (52 girişin tamamı korunur), **Hızlı Erişim/favoriler** (üst bardaki ☆/★), **Ctrl+K sayfa arama**, kategorili **Bildirim Merkezi**, **yeni ana sayfa** (tıklanabilir servet/değer/günlük net/itibar kartları, hızlı işlemler, canlı akış, haberler, piyasa özeti, online dünya, Yılbaşı kartı), girişte **şifre göster/gizle**, animasyonlu geçişler. Oyun mekanikleri, kayıtlar ve online sistem değişmedi; yeni SQL gerekmez. Ayrıntı: `docs/RELEASE_v1.5.0.md`.
 
 ![Panel](docs/screens/03_dashboard_active.png)
@@ -115,7 +116,8 @@ Tüm sürümler ve ayrıntılı değişiklik notları: [**Releases**](https://gi
 
 | Sürüm | Özet |
 |---|---|
-| **v1.5.0** | **Arayüz & Tasarım Yenileme:** Karanlık/Aydınlık/Yılbaşı/Yüksek Kontrast temalar, katlanabilir kategorili sol menü (Ctrl+B), favoriler, Ctrl+K arama, kategorili bildirim merkezi, tıklanabilir KPI kartlı yeni ana sayfa, şifre göster/gizle, animasyonlar |
+| **v1.5.1** | **Düzeltme:** Online Dünya / Sohbet "Online dünyaya bağlanılıyor" ekranında takılı kalıyordu — token yenilemede oturum kendiliğinden açılır (401 kurtarma + tek refresh koruması) |
+| v1.5.0 | **Arayüz & Tasarım Yenileme:** Karanlık/Aydınlık/Yılbaşı/Yüksek Kontrast temalar, katlanabilir kategorili sol menü (Ctrl+B), favoriler, Ctrl+K arama, kategorili bildirim merkezi, tıklanabilir KPI kartlı yeni ana sayfa, şifre göster/gizle, animasyonlar |
 | v1.4.1 | **Düzeltme:** sol menü kaydırması tıklamalarda korunuyor (başa fırlama yok) |
 | v1.4.0 | **Topluluk & Düzeltmeler:** ses önizleme düzeltmesi, borsa grafiği 6 saat/24 saat/1 gün + 3/6/12 ay, kaydırma hafızası (başa fırlama yok), misafir Online Liderlik'te, hapishanede zaman akar + geri bildirim + mahkûmiyet dökümü, yönetici borsa/kumarhane değişiklikleri tüm oyunculara, sesli arama, online klan üyeleri + günlük destek, yönetici panelinde tüm oyuncular + olaylar |
 | v1.3.0 | **Misafir Hesap ve Tam Online Erişim:** internete bağlı misafir otomatik anonim oturumla online dünyanın tamamına erişir (global liderlik, profiller, sohbet/arkadaşlık/DM, kanallar, klanlar, etkinlikler, pazar yeri); benzersiz geçici kimlik `Misafir ETİKET`; "Hesabı kaydet" ile misafir → kalıcı hesap (aynı kimlik, online veriler + cihazdaki şirket kayıtları korunur) |
