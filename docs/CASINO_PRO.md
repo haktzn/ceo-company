@@ -3,8 +3,6 @@
 CEO Company'nin **Kumarhane** sekmesini oluşturan animasyonlu, sesli, gerçek rulet masalı salon.
 Eski 24 oyunluk klasik salon **kaldırıldı**; kasa, kayıtlar, Yönetici oranları, günlük görevler, başarımlar ve istatistikler aynı şekilde çalışır.
 
-![Slot 777 — kazanç](screens/pro_03_slot_win.png)
-![Rulet — sonuç](screens/pro_06_roulette_result.png)
 
 ## Ne ekliyor?
 
@@ -55,7 +53,6 @@ tests/
   casino_pro_testi.bat          Testi çift tıkla çalıştır (Windows)
 docs/
   CASINO_PRO.md                 Bu belge
-  screens/pro_*.png             Ekran görüntüleri
 assets/casino_sfx/
   ORNEK_DOSYA_ADLARI.txt        Hangi ses dosyası hangi ada konur
 ```
@@ -164,17 +161,7 @@ Blackjack bir şans oyunu olarak hedef orana göre dağıtılır, ama **oyuncu g
 
 ## Ekran görüntüleri
 
-| | |
-|---|---|
-| ![](screens/pro_01_slot_idle.png) | ![](screens/pro_02_slot_spin.png) |
-| ![](screens/pro_03_slot_win.png) | ![](screens/pro_04_roulette_bets.png) |
-| ![](screens/pro_05_roulette_spin.png) | ![](screens/pro_06_roulette_result.png) |
-| ![](screens/pro_07_blackjack_turn.png) | ![](screens/pro_08_blackjack_result.png) |
-| ![](screens/pro_09_plinko_drop.png) | ![](screens/pro_10_plinko_result.png) |
-| ![](screens/pro_11_wheel_spin.png) | ![](screens/pro_12_wheel_result.png) |
-| ![](screens/pro_13_coin_flip.png) | ![](screens/pro_14_coin_result.png) |
-| ![](screens/pro_15_light_slot.png) | ![](screens/pro_16_light_roulette.png) |
-| ![](screens/pro_17_contrast_roulette.png) | |
+Güncel Kumarhane Pro ekran görüntüsü: [`screens/11_casino.png`](screens/11_casino.png)
 
 ## Bilinen sınırlar / sonraki adımlar
 
@@ -189,4 +176,4 @@ Blackjack bir şans oyunu olarak hedef orana göre dağıtılır, ama **oyuncu g
 
 ## Sürüm notları
 
-Ayrıntılı v0.9.7 sürüm notu: `docs/RELEASE_v0.9.7.md` (TR + EN).
+Ayrıntılı sürüm notları: [Releases](https://github.com/haktzn/ceo-company/releases) (v0.9.7 ve sonrası).
